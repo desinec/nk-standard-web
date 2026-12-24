@@ -71,6 +71,35 @@ function reveal(){var items=document.querySelectorAll(".rv");
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
  Array.prototype.forEach.call(items,function(n,i){n.style.transitionDelay=(i%4)*80+"ms";io.observe(n)})}
 
+/* kartice koje slažu skripte: ulaze jedna za drugom kad dođu na ekran */
+var mirno=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,popIo=null;
+function pop(box,sel){if(mirno||!("IntersectionObserver" in window))return;
+ popIo=popIo||new IntersectionObserver(function(es){var k=0;es.forEach(function(e){if(!e.isIntersecting)return;e.target.style.setProperty("--i",Math.min(k++,10));e.target.classList.add("in");popIo.unobserve(e.target)})},{rootMargin:"0px 0px -5% 0px"});
+ Array.prototype.forEach.call(box.querySelectorAll(sel),function(n){n.classList.add("pop");popIo.observe(n)})}
+/* promjena prikaza (npr. drugi uzrast) s mekim prijelazom, gdje ga preglednik podržava */
+function swap(fn){if(mirno||!document.startViewTransition)fn();else document.startViewTransition(fn)}
+NK.pop=pop;NK.swap=swap;NK.mirno=mirno;
+
+/* naslov podstranice: slova se dignu jedno za drugim, iscrtaju se linije igrališta, kosi rez na dnu */
+function hero(){var h=document.querySelector(".st-hero,.page-hero,.ok-hero,.sn-hero.sm");if(!h)return;
+ if(!h.classList.contains("pitch"))h.insertAdjacentHTML("afterbegin",'<svg class="st-lines" viewBox="0 0 700 420" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5"><path pathLength="1" d="M350 -20V440"/><circle pathLength="1" cx="350" cy="210" r="130"/><path pathLength="1" d="M720 40H560V380H720"/><path pathLength="1" d="M560 150a78 78 0 0 0 0 120"/></g><circle cx="350" cy="210" r="6" fill="#fff"/></svg>');
+ h.insertAdjacentHTML("beforeend",'<span class="st-red" aria-hidden="true"></span><span class="st-cut" aria-hidden="true"></span>');
+ var t=h.querySelector("h1"),txt=t.textContent,n=0;t.classList.remove("up");t.setAttribute("aria-label",txt);t.textContent="";
+ txt.split(" ").forEach(function(w,i){if(i)t.appendChild(document.createTextNode(" "));var s=el("span","wd");s.setAttribute("aria-hidden","true");
+  w.split("").forEach(function(c){var x=el("span",null,c);x.style.setProperty("--i",n++);s.appendChild(x)});t.appendChild(s)});
+ /* srodne stranice iz istog dijela izbornika, npr. Utakmice / Treninzi / Tablice */
+ var me=document.querySelector('.nav-m a[aria-current="page"]');if(!me)return;
+ var g=me.closest(".nav-g"),v=el("nav","st-sub");v.setAttribute("aria-label",g.querySelector(".nav-b").textContent);
+ Array.prototype.forEach.call(g.querySelectorAll(".nav-m a"),function(a){var c=el("a",null,a.textContent);c.href=a.getAttribute("href");if(a===me)c.setAttribute("aria-current","page");v.appendChild(c)});
+ h.querySelector(".wrap").appendChild(v);var on=v.querySelector("[aria-current]");v.scrollLeft=on.offsetLeft-v.offsetLeft-24}
+
+/* lopta u kutu: kotrlja se dok skrolate, a klik vraća na vrh */
+function topBall(){if(document.body.dataset.page==="pocetna")return;
+ var b=el("button","topball");b.type="button";b.setAttribute("aria-label","Povratak na vrh");b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ball"/></svg>';
+ b.onclick=function(){window.scrollTo({top:0,behavior:mirno?"auto":"smooth"})};document.body.appendChild(b);
+ var s=b.firstChild,wait=false;function upd(){wait=false;var y=window.scrollY;b.classList.toggle("on",y>500);if(!mirno)s.style.transform="rotate("+(y*.45).toFixed(0)+"deg)"}
+ window.addEventListener("scroll",function(){if(!wait){wait=true;requestAnimationFrame(upd)}},{passive:true});upd()}
+
 $("yr").textContent=new Date().getFullYear();
-setupNav();fillContact();renderSponsors();reveal();
+setupNav();hero();topBall();fillContact();renderSponsors();reveal();
 })();

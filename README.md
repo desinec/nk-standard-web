@@ -11,6 +11,7 @@ Za pregled dvaput kliknite `index.html`. Ništa ne treba instalirati.
 | Što | Gdje |
 |---|---|
 | Naziv, kontakt, sponzori, IBAN, članarine, treneri, seniori, dokumenti, česta pitanja | `js/club.js` |
+| Postava seniora na terenu, statistike i slike igrača | `js/club.js`: `formation`, `lineup` i `squad` |
 | Boje kluba (za sve stranice) | vrh datoteke `css/style.css` (uz boju promijenite i njezin `-rgb` zapis) |
 | Grb, izbornik, podnožje | `js/layout.js` |
 | Uzrasti i opisi u školi nogometa | `js/skola-nogometa.js` |

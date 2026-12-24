@@ -28,12 +28,32 @@ var CLUB={
   {name:"Luka Primjer",role:"Trener",team:"Juniori i kadeti",license:"UEFA B",img:""},
   {name:"Ana Primjer",role:"Trenerica",team:"Pioniri",license:"UEFA C",img:""},
   {name:"Josip Primjer",role:"Voditelj škole nogometa",team:"Prstići, početnici i limači",license:"UEFA C",img:""}],
- /* Seniorska momčad: [broj, ime i prezime, pozicija, godište]. Pozicije: Vratari, Braniči, Vezni, Napadači */
- squad:[[1,"Ante Primjer","Vratari",1998],[12,"Filip Primjer","Vratari",2005],
-  [2,"Matej Primjer","Braniči",1999],[3,"Karlo Primjer","Braniči",2001],[4,"Dino Primjer","Braniči",1995],[5,"Tin Primjer","Braniči",2003],[15,"Leon Primjer","Braniči",2006],
-  [6,"Bruno Primjer","Vezni",1997],[8,"Nikola Primjer","Vezni",2000],[10,"Domagoj Primjer","Vezni",1996],[14,"Jakov Primjer","Vezni",2004],[18,"Roko Primjer","Vezni",2005],
-  [7,"Stjepan Primjer","Napadači",2002],[9,"Tomislav Primjer","Napadači",1994],[11,"Borna Primjer","Napadači",2003]],
+ /* Seniorska momčad. n = broj na dresu, img = fotografija (npr. "slike/igraci/ime.jpg"); dok je prazno, prikazuje se silueta.
+    stats: do 4 podatka na kartici igrača, nazive slobodno mijenjajte. Izostavite stats ako ih ne želite prikazati. */
+ squad:[
+  {n:1,name:"Ante Primjer",pos:"Vratar",year:1998,img:"",stats:{"Nastupi":12,"Bez primljenog gola":5,"Primljeni golovi":12,"Žuti kartoni":1}},
+  {n:12,name:"Filip Primjer",pos:"Vratar",year:2005,img:"",stats:{"Nastupi":1,"Bez primljenog gola":0,"Primljeni golovi":2,"Žuti kartoni":0}},
+  {n:2,name:"Matej Primjer",pos:"Branič",year:1999,img:"",stats:{"Nastupi":13,"Golovi":1,"Asistencije":3,"Žuti kartoni":2}},
+  {n:3,name:"Karlo Primjer",pos:"Branič",year:2001,img:"",stats:{"Nastupi":12,"Golovi":0,"Asistencije":4,"Žuti kartoni":1}},
+  {n:4,name:"Dino Primjer",pos:"Branič",year:1995,img:"",stats:{"Nastupi":13,"Golovi":2,"Asistencije":0,"Žuti kartoni":4}},
+  {n:5,name:"Tin Primjer",pos:"Branič",year:2003,img:"",stats:{"Nastupi":11,"Golovi":1,"Asistencije":0,"Žuti kartoni":2}},
+  {n:15,name:"Leon Primjer",pos:"Branič",year:2006,img:"",stats:{"Nastupi":5,"Golovi":0,"Asistencije":0,"Žuti kartoni":1}},
+  {n:16,name:"Mihael Primjer",pos:"Branič",year:2004,img:"",stats:{"Nastupi":4,"Golovi":0,"Asistencije":0,"Žuti kartoni":0}},
+  {n:6,name:"Bruno Primjer",pos:"Vezni igrač",year:1997,img:"",stats:{"Nastupi":13,"Golovi":1,"Asistencije":2,"Žuti kartoni":5}},
+  {n:8,name:"Nikola Primjer",pos:"Vezni igrač",year:2000,img:"",stats:{"Nastupi":12,"Golovi":3,"Asistencije":5,"Žuti kartoni":1}},
+  {n:10,name:"Domagoj Primjer",pos:"Vezni igrač",year:1996,img:"",stats:{"Nastupi":13,"Golovi":5,"Asistencije":7,"Žuti kartoni":2}},
+  {n:14,name:"Jakov Primjer",pos:"Vezni igrač",year:2004,img:"",stats:{"Nastupi":8,"Golovi":1,"Asistencije":1,"Žuti kartoni":0}},
+  {n:18,name:"Roko Primjer",pos:"Vezni igrač",year:2005,img:"",stats:{"Nastupi":6,"Golovi":0,"Asistencije":1,"Žuti kartoni":1}},
+  {n:17,name:"Patrik Primjer",pos:"Vezni igrač",year:2006,img:"",stats:{"Nastupi":3,"Golovi":0,"Asistencije":0,"Žuti kartoni":0}},
+  {n:7,name:"Stjepan Primjer",pos:"Napadač",year:2002,img:"",stats:{"Nastupi":13,"Golovi":4,"Asistencije":4,"Žuti kartoni":1}},
+  {n:9,name:"Tomislav Primjer",pos:"Napadač",year:1994,img:"",stats:{"Nastupi":13,"Golovi":9,"Asistencije":2,"Žuti kartoni":3}},
+  {n:11,name:"Borna Primjer",pos:"Napadač",year:2003,img:"",stats:{"Nastupi":12,"Golovi":4,"Asistencije":3,"Žuti kartoni":0}},
+  {n:19,name:"Fran Primjer",pos:"Napadač",year:2005,img:"",stats:{"Nastupi":5,"Golovi":0,"Asistencije":1,"Žuti kartoni":0}}],
  captain:10 /* broj kapetana */,
+ /* Postava na terenu. formation: broj igrača po linijama, od obrane prema napadu (npr. "4-4-2", "4-2-3-1", "3-5-2").
+    lineup: brojevi dresova. Prvo vratar, zatim svaka linija slijeva nadesno. Svi ostali iz popisa sjede na klupi. */
+ formation:"4-3-3",
+ lineup:[1, 3,5,4,2, 8,6,10, 11,9,7],
  /* Dokumenti za preuzimanje: datoteke su u mapi dokumenti/ */
  docs:[
   {group:"Obrasci",name:"Pristupnica klubu",note:"Za nove članove svih uzrasta.",file:"dokumenti/pristupnica.pdf"},

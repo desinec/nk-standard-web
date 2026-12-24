@@ -58,7 +58,7 @@ function setupNav(){var bar=$("bar"),burger=$("burger");
  /* padajući dijelovi izbornika: klik ili tipkovnica otvara, klik drugdje i Esc zatvaraju */
  function openG(g){each(".nav-g",function(x){var on=x===g;x.classList.toggle("open",on);x.querySelector(".nav-b").setAttribute("aria-expanded",String(on))})}
  each(".nav-g",function(g){g.querySelector(".nav-b").onclick=function(){openG(g.classList.contains("open")?null:g)};
-  g.addEventListener("mouseleave",function(){if(window.innerWidth>1200&&g.classList.contains("open"))openG(null)})});
+  g.addEventListener("mouseleave",function(){if(window.innerWidth>1230&&g.classList.contains("open"))openG(null)})});
  document.addEventListener("click",function(e){if(!e.target.closest(".nav-g"))openG(null)});
  document.addEventListener("keydown",function(e){var g=document.querySelector(".nav-g.open");if(e.key==="Escape"&&g){openG(null);g.querySelector(".nav-b").focus()}});
  function setMenu(open){bar.classList.toggle("open",open);burger.setAttribute("aria-expanded",String(open))}

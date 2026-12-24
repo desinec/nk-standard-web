@@ -4,14 +4,14 @@
 .hero h1{font-weight:900;letter-spacing:.01em}
 
 
-/* ===== IZBORNIK na računalu: animacije (ispod 1200 px je izbornik s tri crtice iz css/style.css) ===== */
+/* ===== IZBORNIK na računalu: animacije (ispod 1230 px je izbornik s tri crtice iz css/style.css) ===== */
 @keyframes navIn{from{opacity:0;transform:translateY(-14px);filter:blur(6px)}}
-@media(min-width:1201px){
+@media(min-width:1231px){
  .bar .wrap{height:auto;min-height:var(--bar-h);flex-wrap:wrap;row-gap:6px}
- .nav{position:static!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:2px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+ .nav{position:static!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:4px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
  .nav a{animation:navIn .9s var(--ease-out,ease) both}
  .nav a:nth-child(1){animation-delay:.05s}.nav a:nth-child(2){animation-delay:.1s}.nav a:nth-child(3){animation-delay:.15s}.nav a:nth-child(4){animation-delay:.2s}.nav a:nth-child(5){animation-delay:.25s}.nav a:nth-child(6){animation-delay:.3s}.nav a:nth-child(7){animation-delay:.4s}
- .nav a:not(.btn){padding:10px 14px!important;border:0!important;border-radius:999px;transition:color .35s,background .35s,transform .45s cubic-bezier(.16,1,.3,1)}
+ .nav a:not(.btn){padding:10px 7px!important;border:0!important;border-radius:999px;transition:color .35s,background .35s,transform .45s cubic-bezier(.16,1,.3,1)}
  .nav a:not(.btn):hover{color:var(--accent-dark);background:rgba(var(--accent-rgb),.08);transform:translateY(-2px)}
  .nav a:not(.btn)::after{display:block!important;left:50%;right:auto;width:22px;margin-left:-11px;bottom:3px;height:2px;border-radius:2px;transform-origin:center;transition:transform .45s cubic-bezier(.16,1,.3,1)}
  .nav .btn{position:relative;overflow:hidden;isolation:isolate;margin-left:10px!important;transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s}

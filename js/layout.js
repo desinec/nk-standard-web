@@ -51,8 +51,8 @@ var HEADER = `<div class="topbar"><div class="wrap">
   <div class="nav-g"><button type="button" class="nav-b" aria-expanded="false">Raspored</button><div class="nav-m">
    <a href="utakmice.html">Utakmice</a><a href="treninzi.html">Treninzi</a><a href="tablice.html">Tablice</a></div></div>
   <a href="galerija.html">Galerija</a>
-  <div class="nav-g"><button type="button" class="nav-b" aria-expanded="false">Škola nogometa</button><div class="nav-m">
-   <a href="skola-nogometa.html">O školi i uzrasti</a><a href="upis.html">Upis djeteta</a><a href="clanarina.html">Članarina</a></div></div>
+  <a href="skola-nogometa.html">Škola nogometa</a>
+  <a href="clanarina.html">Članarina</a>
   <a href="kontakt.html">Kontakt</a>
   <a class="btn sm" href="upis.html">Upiši dijete</a>
  </nav>

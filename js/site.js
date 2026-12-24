@@ -53,7 +53,14 @@ function renderSponsors(){var L=CLUB.sponsors||[];
 /* izbornik: označi trenutnu stranicu, mobilni izbornik, sjena pri skrolanju */
 function setupNav(){var bar=$("bar"),burger=$("burger");
  var here=(location.pathname.split("/").pop()||"index.html");
- each(".nav a:not(.btn)",function(a){if(a.getAttribute("href")===here)a.setAttribute("aria-current","page")});
+ each(".nav a:not(.btn)",function(a){if(a.getAttribute("href")!==here)return;a.setAttribute("aria-current","page");
+  var g=a.closest(".nav-g");if(g)g.querySelector(".nav-b").classList.add("cur")});
+ /* padajući dijelovi izbornika: klik ili tipkovnica otvara, klik drugdje i Esc zatvaraju */
+ function openG(g){each(".nav-g",function(x){var on=x===g;x.classList.toggle("open",on);x.querySelector(".nav-b").setAttribute("aria-expanded",String(on))})}
+ each(".nav-g",function(g){g.querySelector(".nav-b").onclick=function(){openG(g.classList.contains("open")?null:g)};
+  g.addEventListener("mouseleave",function(){if(window.innerWidth>1200&&g.classList.contains("open"))openG(null)})});
+ document.addEventListener("click",function(e){if(!e.target.closest(".nav-g"))openG(null)});
+ document.addEventListener("keydown",function(e){var g=document.querySelector(".nav-g.open");if(e.key==="Escape"&&g){openG(null);g.querySelector(".nav-b").focus()}});
  function setMenu(open){bar.classList.toggle("open",open);burger.setAttribute("aria-expanded",String(open))}
  burger.onclick=function(){setMenu(!bar.classList.contains("open"))};
  window.addEventListener("scroll",function(){bar.classList.toggle("sc",window.scrollY>10)},{passive:true})}

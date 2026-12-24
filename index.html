@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NK Osnovno – Početna</title>
-<meta name="description" content="Predložak web stranice nogometnog kluba, paket Osnovno: početna, o klubu, škola nogometa, članarina i kontakt.">
+<title>NK Standard – Početna</title>
+<meta name="description" content="Predložak web stranice nogometnog kluba, paket Standard: obavijesti, rasporedi, tablice, galerija, škola nogometa i kontakt.">
 <meta name="theme-color" content="#0b2545">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&display=swap">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/pocetna.css?v=2">
+<link rel="stylesheet" href="css/standard.css">
+<link rel="stylesheet" href="css/pocetna.css">
 </head>
 <body data-page="pocetna">
 
@@ -27,7 +28,7 @@
  <div class="wrap">
   <div class="hero-copy">
    <span class="eyebrow up">Nogometni klub</span>
-   <h1 class="hero-title"><span class="w"><span style="--d:.12s">NK</span></span> <span class="w"><span style="--d:.26s">Osnovno</span></span><em class="up" style="--d:.5s">Tradicija od 1950.</em></h1>
+   <h1 class="hero-title"><span class="w"><span style="--d:.12s">NK</span></span> <span class="w"><span style="--d:.26s">Standard</span></span><em class="up" style="--d:.5s">Tradicija od 1950.</em></h1>
    <p class="up" style="--d:.62s">Klub našeg mjesta, naše djece i naših navijača. Više od 70 godina okupljamo generacije oko lopte, zajedništva i poštene igre.</p>
    <div class="acts up" style="--d:.74s">
     <div class="cta-act">
@@ -41,7 +42,7 @@
   </div>
   <div class="hero-crest" data-tilt>
    <span class="ring" aria-hidden="true"></span>
-   <div class="crest-beat"><svg viewBox="0 0 100 120" role="img" aria-label="Grb NK Osnovno"><use href="#crest"/></svg></div>
+   <div class="crest-beat"><svg viewBox="0 0 100 120" role="img" aria-label="Grb NK Standard"><use href="#crest"/></svg></div>
   </div>
   <span class="intro-ball" aria-hidden="true"><span class="intro-ball-in"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span></span>
  </div>
@@ -59,7 +60,7 @@
  </div>
  <div class="wrap">
   <div class="card-note">
-   <span class="note-top">NK Osnovno · od 1950.</span>
+   <span class="note-top">NK Standard · od 1950.</span>
    <h2 class="sr">Postanite dio naše priče</h2>
    <div class="script-wrap">
     <svg class="script" viewBox="0 0 900 270" aria-hidden="true">
@@ -73,12 +74,19 @@
     <span class="pen" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M2 38 L7 26 L28 5 a3 3 0 0 1 4 0 l3 3 a3 3 0 0 1 0 4 L14 33 Z" fill="#173f6e"/><path d="M2 38 L7 26 L14 33 Z" fill="#c9a24a"/><path d="M24 9 L31 16" stroke="#fbf8f1" stroke-width="1.6"/></svg></span>
    </div>
    <div class="note-foot">
-    <p class="note-sign">vaš NK Osnovno</p>
+    <p class="note-sign">vaš NK Standard</p>
     <span class="seal" aria-hidden="true"><svg viewBox="0 0 100 120"><use href="#crest"/></svg></span>
    </div>
   </div>
  </div>
 </section>
+
+<!-- sljedeća utakmica i zadnje obavijesti (js/pocetna-sadrzaj.js) -->
+<section class="home-live"><div class="wrap">
+ <div id="h-match"></div>
+ <div class="sec-head"><h2 class="bar-l">Zadnje <span>obavijesti</span></h2><a class="link" href="obavijesti.html">Sve obavijesti</a></div>
+ <div class="n-cards" id="h-news"></div>
+</div></section>
 
 <section class="sp-strip" style="border-top:1px solid var(--line)">
  <div class="wrap"><h3>Ponosno nas podržavaju</h3><div class="sp-row" data-sponsors="6"></div></div>
@@ -89,7 +97,7 @@
  <div class="split-body">
   <span class="eyebrow">O klubu</span>
   <h2 class="bar-l rv">Tradicija<br><span>našeg mjesta</span></h2>
-  <p class="rv">NK Osnovno osnovan je 1950. godine na inicijativu mještana koji su željeli da i njihovo mjesto ima svoj klub. Kroz desetljeća izrasli smo u zajednicu prepoznatu po zajedništvu, sportskom duhu i ljubavi prema nogometu.</p>
+  <p class="rv">NK Standard osnovan je 1950. godine na inicijativu mještana koji su željeli da i njihovo mjesto ima svoj klub. Kroz desetljeća izrasli smo u zajednicu prepoznatu po zajedništvu, sportskom duhu i ljubavi prema nogometu.</p>
   <div class="mini-stats rv"><div><svg aria-hidden="true"><use href="#i-cal"/></svg><b>1950</b><span>Godina osnutka</span></div><div><svg aria-hidden="true"><use href="#i-cup"/></svg><b>70+</b><span>Godina tradicije</span></div></div>
   <div><a class="link" href="o-klubu.html">Povijest kluba</a></div>
  </div>
@@ -111,7 +119,7 @@
  <div class="cards">
   <a class="card rv" href="upis.html"><span class="ic"><svg><use href="#i-ball"/></svg></span><span class="tag">Škola nogometa</span><h3>Upisi su otvoreni</h3><p>Online prijavnica za djevojčice i dječake te popis potrebnih dokumenata.</p><span class="link">Prijava</span></a>
   <a class="card rv" href="clanarina.html"><span class="ic"><svg><use href="#i-card"/></svg></span><span class="tag">Članarina</span><h3>Uplata u par klikova</h3><p>Podaci za uplatu i barkod koji skenirate mobilnim bankarstvom.</p><span class="link">Uplati</span></a>
-  <a class="card rv" href="o-klubu.html"><span class="ic"><svg><use href="#i-cup"/></svg></span><span class="tag">O klubu</span><h3>Više od 70 godina</h3><p>Priča kluba, naše vrijednosti i najvažniji trenuci kroz godine.</p><span class="link">Saznaj više</span></a>
+  <a class="card rv" href="treninzi.html"><span class="ic"><svg><use href="#i-cal"/></svg></span><span class="tag">Raspored</span><h3>Treninzi i utakmice</h3><p>Termini za sve uzraste, rezultati i poredak u ligi.</p><span class="link">Pogledaj termine</span></a>
   <a class="card rv" href="kontakt.html"><span class="ic"><svg><use href="#i-pin"/></svg></span><span class="tag">Kontakt</span><h3>Gdje igramo</h3><p>Adresa igrališta, karta s uputama za dolazak i kontakt obrazac.</p><span class="link">Kontakt</span></a>
  </div>
 </div></section>
@@ -121,7 +129,7 @@
  <span class="orb orb-c" aria-hidden="true"></span>
  <div class="cta-marquee" aria-hidden="true"><div><span>Škola nogometa · Upisi otvoreni · </span><span>Škola nogometa · Upisi otvoreni · </span></div></div>
  <div class="wrap">
-  <div class="rv"><span class="eyebrow">Upisi su otvoreni</span><h2>Postani dio <span>NK Osnovno</span></h2><p>Bilo da želiš igrati, trenirati ili navijati, u našem klubu ima mjesta za tebe.</p></div>
+  <div class="rv"><span class="eyebrow">Upisi su otvoreni</span><h2>Postani dio <span>NK Standard</span></h2><p>Bilo da želiš igrati, trenirati ili navijati, u našem klubu ima mjesta za tebe.</p></div>
   <div class="cta-act rv">
    <a class="btn-cta glow" href="skola-nogometa.html#uzrasti" data-magnetic>
     <span class="btn-cta-ball" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ball"/></svg></span>
@@ -138,5 +146,8 @@
 <script src="js/layout.js"></script>
 <script src="js/site.js"></script>
 <script src="js/pocetna.js"></script>
+<script src="js/primjer.js"></script>
+<script src="js/sadrzaj.js"></script>
+<script src="js/pocetna-sadrzaj.js"></script>
 </body>
 </html>

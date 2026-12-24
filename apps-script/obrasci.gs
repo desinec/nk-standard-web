@@ -38,7 +38,7 @@ function doPost(e) {
 
     var mail = {
       to: Session.getEffectiveUser().getEmail(),
-      name: "NK Osnovno – web stranica",
+      name: "NK Standard – web stranica",
       subject: o.naslov(p).replace(/\s+/g, " ").slice(0, 150),
       body: o.polja.map(function (k) { return k + ": " + (p[k] || "–"); }).join("\n")
     };

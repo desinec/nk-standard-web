@@ -1,72 +1,46 @@
-# NK Osnovno – web template
+# NK Standard – predložak web stranice
 
-Demo website for the **Osnovno** package (300 €): a generic football club template named
-"NK Osnovno". Pages: Početna, O klubu, Škola nogometa, Članarina, Kontakt.
+Pokazna stranica za paket **Standard** (600 €). Nastala je iz `nk-osnovno-web` i sadrži sve iz
+paketa Osnovno te: obavijesti, utakmice, treninge, tablice, galeriju, trenere, seniore, dokumente,
+podršku klubu i česta pitanja.
 
-To preview it, double-click `index.html` to open it in a browser. Nothing needs to be installed.
+Za pregled dvaput kliknite `index.html`. Ništa ne treba instalirati.
 
-## Which file is what
+## Gdje se što mijenja
 
-Every page has its own files. **Work only in the files of your page**:
-
-| Page | HTML | Page style | Page script |
-|---|---|---|---|
-| Početna | `index.html` | `css/pocetna.css` | – |
-| O klubu | `o-klubu.html` | `css/o-klubu.css` | – |
-| Škola nogometa | `skola-nogometa.html` | `css/skola-nogometa.css` | `js/skola-nogometa.js` |
-| Članarina | `clanarina.html` | `css/clanarina.css` | `js/clanarina.js` |
-| Kontakt | `kontakt.html` | `css/kontakt.css` | `js/kontakt.js` |
-
-**Shared files.** These affect every page, so agree on who edits them:
-
-| File | What's in it |
+| Što | Gdje |
 |---|---|
-| `js/club.js` | Club details: name, address, e-mail, phone, sponsors, IBAN, membership fees |
-| `css/style.css` | Club colours (top of the file), fonts, buttons, cards, forms |
-| `js/layout.js` | Crest and icons, top bar, menu and footer, inserted into every page |
-| `js/site.js` | Menu behaviour, contact details, sponsor logos, animations |
+| Naziv, kontakt, sponzori, IBAN, članarine, treneri, seniori, dokumenti, česta pitanja | `js/club.js` |
+| Boje kluba (za sve stranice) | vrh datoteke `css/style.css` |
+| Grb, izbornik, podnožje | `js/layout.js` |
+| Uzrasti i opisi u školi nogometa | `js/skola-nogometa.js` |
+| Obavijesti, utakmice, treninzi, tablice, galerija | šalje klub preko `posalji.html` (vidi dolje) |
+| Primjeri sadržaja za pokaznu stranicu | `js/primjer.js` |
+| Obrasci za preuzimanje | `dokumenti/*.html`, zatim Ispis → Spremi kao PDF pod istim imenom |
 
-To add something new to a page, put the HTML in that page's `.html` file between
-`<main>` and `</main>`, and its styling in that page's `css/....css` file.
+Naziv kluba piše i u tekstovima: u `.html` datotekama i `js/layout.js` zamijenite „NK Standard”.
+Obrasci u mapi `dokumenti/` su predlošci. Klub ih treba pregledati prije korištenja.
 
-The original single-file version (`osnovno.html`) is kept in the Git history.
+## Kako sadržaj dolazi na stranicu
 
----
+1. Klub otvori `posalji.html`, upiše svoj kod i pošalje obavijest, utakmicu, trening, slike ili tablicu.
+2. Google skripta to spremi u vašu Google tablicu, a slike u vaš Google Drive.
+3. Vama odmah stigne e-mail s poveznicom **Objavi odmah / Zaustavi**.
+4. Ako ne napravite ništa, sadržaj se nakon 30 minuta sam pojavi na stranici.
 
-## How we work together
+Izmjene i uklanjanje idu istim putem. Kad se potroši mjesečni broj objava, nove čekaju vaše odobrenje.
+Sve možete ispraviti i izravno u Google tablici; stupac „Objavi od” mora ostati u obliku `2026-12-24 18:00`.
 
-Two people can work at the same time, for example one on **Početna** and the other on
-**Škola nogometa**. Each person works on their own *branch* (a private copy).
-Claude then merges the branches into `main`.
+## Postavljanje za novi klub (jednom)
 
-### One-time setup (each person)
+1. Na [script.google.com](https://script.google.com) otvorite **Novi projekt** i umjesto postojećeg koda zalijepite sve iz `apps-script/sadrzaj.gs`.
+2. Na vrhu skripte uredite `POSTAVKE`: naziv kluba, odgodu i limit (Prvotimac 30, Zlatna lopta 100).
+3. Odaberite funkciju `postavi`, kliknite **Pokreni** i odobrite pristup. U zapisniku se ispišu poveznica na tablicu i **kod za klub**.
+4. **Implementiraj → Nova implementacija → Web-aplikacija**. Izvršava se kao: **Ja**. Pristup ima: **Svi**.
+5. Kopirajte link koji završava na `/exec` i upišite ga u `js/club.js` kao `api:"…"`. Primjeri tada nestaju i prikazuje se pravi sadržaj.
+6. Pošaljite klubu adresu `…/posalji.html` i kod. Kod ne upisujte u datoteke na GitHubu.
 
-1. Install **GitHub Desktop**: https://desktop.github.com and sign in with your GitHub account.
-2. **File → Clone repository →** pick `desinec/nk-osnovno-web` → choose a folder → **Clone**.
-   (The repository is private, so the owner has to invite the second person first:
-   on github.com, open the repository, then **Settings → Collaborators → Add people**.)
+Svaki klub treba svoju kopiju skripte. Ako kod dođe u krive ruke, pokrenite funkciju `promijeniKod`.
 
-### Every time you start a task
-
-1. In GitHub Desktop, click **Fetch origin**, then **Pull** if offered, so you start from the latest `main`.
-2. **Current branch → New branch.** Name it after your task, for example
-   `pocetna` or `skola-nogometa`. Create it from `main`.
-3. Edit the files in any editor (VS Code, Notepad++…) and check the result in the browser.
-
-### When you're done (or at the end of the day)
-
-1. In GitHub Desktop, write a short summary, for example "Nova sekcija na Početnoj",
-   then click **Commit to <your branch>**.
-2. Click **Publish branch** (the first time) or **Push origin** (after that).
-3. Tell Claude: *"merge branches `pocetna` and `skola-nogometa` into main"*.
-   Claude merges them, fixes any clashes, checks the pages, and pushes the result to `main`.
-4. Afterwards, switch back to `main` in GitHub Desktop and **Pull**, so you have the merged version.
-
-### Rules that keep merges painless
-
-- **Each person edits only their own page.** If both of you change the same lines,
-  Claude has to choose between the versions.
-- **Shared parts:** the colours, the menu, the footer and the club details block
-  (name, address, IBAN, fees…). Agree first on who changes them, or leave them to one person.
-- Commit and push often. Small changes merge more easily than one huge change at the end.
-- Don't rename or move files without telling the other person.
+Obrasci Kontakt i Upis imaju zasebnu skriptu, `apps-script/obrasci.gs`, i svoj link `formUrl` u `js/club.js`.
+Za novi klub promijenite i njega, inače prijave stižu na adresu iz predloška.

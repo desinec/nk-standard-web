@@ -11,7 +11,7 @@ var SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
   <path d="M50 3 L94 15 V58 C94 88 73 106 50 118 C27 106 6 88 6 58 V15 Z" style="fill:var(--accent)"/>
   <path d="M50 9.5 L88 20 V58 C88 84 70 100 50 111 C30 100 12 84 12 58 V20 Z" style="fill:var(--brand)"/>
   <path d="M15 24 L50 14.5 L85 24 V40 H15 Z" fill="#fff"/>
-  <text x="50" y="35" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="700" font-size="11.5" letter-spacing=".6" style="fill:var(--brand)">NK OSNOVNO</text>
+  <text x="50" y="35" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="700" font-size="11" textLength="62" lengthAdjust="spacingAndGlyphs" style="fill:var(--brand)">NK STANDARD</text>
   <circle cx="50" cy="64" r="17" fill="#fff"/>
   <polygon points="50,58 55.7,62.1 53.5,68.9 46.5,68.9 44.3,62.1" style="fill:var(--brand)"/>
   <g style="stroke:var(--brand)" stroke-width="1.6" fill="none"><path d="M50 58V47M55.7 62.1L66.2 58.7M53.5 68.9L60 77.8M46.5 68.9L40 77.8M44.3 62.1L33.8 58.7"/></g>
@@ -38,13 +38,22 @@ var HEADER = `<div class="topbar"><div class="wrap">
 </div></div>
 
 <header class="bar" id="bar"><div class="wrap">
- <a class="brand" href="index.html" aria-label="NK Osnovno, početna stranica">
+ <a class="brand" href="index.html" aria-label="NK Standard, početna stranica">
   <svg aria-hidden="true"><use href="#crest"/></svg>
-  <span><b>NK Osnovno</b><small>Nogometni klub · od 1950.</small></span>
+  <span><b>NK Standard</b><small>Nogometni klub · od 1950.</small></span>
  </a>
  <button class="burger" id="burger" aria-label="Izbornik" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
  <nav class="nav" id="nav" aria-label="Glavni izbornik">
-  <a href="index.html">Početna</a><a href="o-klubu.html">O klubu</a><a href="skola-nogometa.html">Škola nogometa</a><a href="clanarina.html">Članarina</a><a href="kontakt.html">Kontakt</a>
+  <a href="index.html">Početna</a>
+  <div class="nav-g"><button type="button" class="nav-b" aria-expanded="false">Klub</button><div class="nav-m">
+   <a href="o-klubu.html">O klubu</a><a href="seniori.html">Seniori</a><a href="treneri.html">Treneri</a><a href="dokumenti.html">Dokumenti</a><a href="pitanja.html">Česta pitanja</a><a href="podrska.html">Podrži klub</a></div></div>
+  <a href="obavijesti.html">Obavijesti</a>
+  <div class="nav-g"><button type="button" class="nav-b" aria-expanded="false">Raspored</button><div class="nav-m">
+   <a href="utakmice.html">Utakmice</a><a href="treninzi.html">Treninzi</a><a href="tablice.html">Tablice</a></div></div>
+  <a href="galerija.html">Galerija</a>
+  <div class="nav-g"><button type="button" class="nav-b" aria-expanded="false">Škola nogometa</button><div class="nav-m">
+   <a href="skola-nogometa.html">O školi i uzrasti</a><a href="upis.html">Upis djeteta</a><a href="clanarina.html">Članarina</a></div></div>
+  <a href="kontakt.html">Kontakt</a>
   <a class="btn sm" href="upis.html">Upiši dijete</a>
  </nav>
 </div></header>`;
@@ -52,19 +61,19 @@ var HEADER = `<div class="topbar"><div class="wrap">
 var FOOTER = `<footer>
  <div class="wrap">
   <div>
-   <div class="f-brand"><svg aria-hidden="true"><use href="#crest"/></svg><b>NK Osnovno</b></div>
+   <div class="f-brand"><svg aria-hidden="true"><use href="#crest"/></svg><b>NK Standard</b></div>
    <p style="max-width:36ch">Nogometni klub s tradicijom od 1950. Klub našeg mjesta, naše djece i naših navijača.</p>
   </div>
   <div>
    <h4>Stranice</h4>
-   <ul><li><a href="o-klubu.html">O klubu</a></li><li><a href="skola-nogometa.html">Škola nogometa</a></li><li><a href="clanarina.html">Članarina</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+   <ul class="f-cols"><li><a href="o-klubu.html">O klubu</a></li><li><a href="obavijesti.html">Obavijesti</a></li><li><a href="utakmice.html">Utakmice</a></li><li><a href="treninzi.html">Treninzi</a></li><li><a href="tablice.html">Tablice</a></li><li><a href="galerija.html">Galerija</a></li><li><a href="seniori.html">Seniori</a></li><li><a href="treneri.html">Treneri</a></li><li><a href="skola-nogometa.html">Škola nogometa</a></li><li><a href="clanarina.html">Članarina</a></li><li><a href="dokumenti.html">Dokumenti</a></li><li><a href="pitanja.html">Česta pitanja</a></li><li><a href="podrska.html">Podrži klub</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
   </div>
   <div>
    <h4>Kontakt</h4>
    <ul><li class="ct-addr"></li><li class="ct-email"></li><li class="ct-phone"></li><li><a class="ct-fb" href="#" target="_blank" rel="noopener">Facebook stranica kluba</a></li></ul>
   </div>
  </div>
- <div class="f-bot"><div class="wrap"><span>© <span id="yr"></span> NK Osnovno. Sva prava pridržana.</span><span>Predložak · paket Osnovno</span></div></div>
+ <div class="f-bot"><div class="wrap"><span>© <span id="yr"></span> NK Standard. Sva prava pridržana.</span><span>Predložak · paket Standard</span></div></div>
 </footer>`;
 
 function put(name, html){

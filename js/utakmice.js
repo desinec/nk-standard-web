@@ -1,0 +1,16 @@
+/* Skripta samo za stranicu Utakmice */
+(function(){
+"use strict";
+var S=NK.sadrzaj,el=NK.el,box=NK.$("matches"),ch=NK.$("chips"),ALL="Svi uzrasti",cur=ALL;
+S.live(box,function(d){
+ function draw(){
+  var ag=S.ages(d.matches);if(cur!==ALL&&ag.indexOf(cur)<0)cur=ALL;
+  S.chips(ch,ag.length>1?[ALL].concat(ag):[],cur,function(a){cur=a;draw()});
+  var f=function(m){return cur===ALL||m.age===cur},s=S.split(d),up=s.up.filter(f),past=s.past.filter(f);
+  box.textContent="";
+  if(!up.length&&!past.length){S.empty(box,"Raspored utakmica bit će objavljen uskoro.");return}
+  if(up.length){box.appendChild(S.nextMatch(up[0]));
+   if(up.length>1){box.appendChild(el("h2",null,"Raspored"));var u=el("div","m-list");up.slice(1).forEach(function(m){u.appendChild(S.matchRow(m))});box.appendChild(u)}}
+  if(past.length){box.appendChild(el("h2",null,"Rezultati"));var p=el("div","m-list");past.forEach(function(m){p.appendChild(S.matchRow(m))});box.appendChild(p)}}
+ draw()});
+})();

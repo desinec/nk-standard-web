@@ -3,28 +3,32 @@
    Mijenjajte oprezno i dogovorite se tko ga uređuje.
    Stil samo za jednu stranicu ide u css/<stranica>.css
    ========================================================= */
-/* ===== BOJE KLUBA: promijenite ove vrijednosti za drugi klub ===== */
+/* ===== BOJE KLUBA: za drugi klub promijenite samo ove vrijednosti, vrijede za sve stranice ===== */
 :root{
- --brand:#0b2545;      /* glavna boja (tamna) */
- --brand-2:#13315c;    /* nijansa glavne boje */
- --accent:#d4a72c;     /* naglasak (zlatna) */
- --accent-ink:#1b1503; /* tekst na naglasku */
- --bg:#f4f5f7;--card:#fff;--ink:#0f172a;--muted:#5b6475;--line:#e3e6ec;
- --r:14px;--f-d:"Oswald","Arial Narrow",sans-serif;--f-b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --brand:#3a7fc1;       /* glavna boja */
+ --brand-2:#5b9bd8;     /* svjetlija nijansa glavne boje */
+ --brand-deep:#275f99;  /* tamnija nijansa (podnožje, tekst na svijetlom) */
+ --accent:#ff4f5e;      /* naglasak (gumbi, crtice) */
+ --accent-2:#ff8a94;    /* svjetliji naglasak */
+ --accent-dark:#d42e40; /* tamniji naglasak (sitan tekst) */
+ --accent-ink:#fff;     /* tekst na naglasku */
+ --accent-rgb:255,79,94;--accent-2-rgb:255,138,148; /* iste boje naglaska kao brojevi */
+ --bg:#dfe2e7;--card:#eceef1;--ink:#0f172a;--muted:#5b6475;--line:#d3d8df;
+ --r:14px;--f-d:"Big Shoulders Display","Oswald","Arial Narrow",sans-serif;--f-b:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
  --wrap:1200px;--bar-h:76px}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-b);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3,h4{font-family:var(--f-d);font-weight:700;text-transform:uppercase;line-height:1.02;margin:0;letter-spacing:.01em}
+h1,h2,h3,h4{font-family:var(--f-d);font-weight:800;text-transform:uppercase;line-height:1.02;margin:0;letter-spacing:.015em}
 p{margin:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* gumbi */
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 .95rem/1 var(--f-b);text-decoration:none;cursor:pointer;border:0;border-radius:999px;padding:15px 26px;background:var(--accent);color:var(--accent-ink);transition:transform .2s,box-shadow .2s,background .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 .95rem/1 var(--f-b);text-decoration:none;cursor:pointer;border:0;border-radius:999px;padding:15px 26px;background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 22px rgba(var(--accent-rgb),.28);transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
 .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
 .btn.ghost:hover{background:rgba(255,255,255,.1)}
@@ -39,11 +43,11 @@ p{margin:0}
 .topbar{background:var(--brand);color:rgba(255,255,255,.8);font-size:.82rem}
 .topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:8px}
 .topbar span{display:inline-flex;gap:6px;align-items:center;margin-right:18px}
-.topbar b{color:var(--accent);font-weight:600}
+.topbar b{color:#fff;font-weight:600}
 @media(max-width:760px){.topbar .tb-r{display:none}.topbar span{margin-right:10px}}
 
 /* zaglavlje */
-.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
+.bar{position:sticky;top:0;z-index:50;background:rgba(236,238,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
 .bar.sc{box-shadow:0 8px 24px rgba(11,37,69,.08)}
 .bar .wrap{display:flex;align-items:center;gap:24px;height:var(--bar-h)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--brand);margin-right:auto}
@@ -55,7 +59,7 @@ p{margin:0}
 .brand small{white-space:nowrap}
 .nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .nav a:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
-.nav a[aria-current=page]{color:var(--brand)}
+.nav a[aria-current=page]{color:var(--accent-dark)}
 .nav .btn{margin-left:10px}
 .burger{display:none;position:relative;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--brand)}
 .burger span{position:absolute;left:10px;width:24px;height:2px;background:currentColor;transition:transform .25s,opacity .25s}
@@ -63,7 +67,7 @@ p{margin:0}
 .bar.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .bar.open .burger span:nth-child(2){opacity:0}
 .bar.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media(max-width:1120px){
+@media(max-width:1200px){
  .burger{display:block}
  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:8px 24px 20px;box-shadow:0 20px 30px rgba(11,37,69,.12);display:none}
  .bar.open .nav{display:flex}
@@ -71,6 +75,25 @@ p{margin:0}
  .nav a::after{display:none}
  .nav .btn{margin:14px 0 0;justify-content:center;border-bottom:0}}
 
+/* padajući dijelovi izbornika (Klub, Raspored, Škola nogometa) */
+.nav-g{position:relative}
+.nav-b{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:7px;cursor:pointer;font:600 .8rem var(--f-b);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);padding:10px 11px;white-space:nowrap}
+.nav-b::after{content:"";width:6px;height:6px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;transition:rotate .25s,margin .25s}
+.nav-b:hover,.nav-b.cur{color:var(--accent-dark)}
+.nav-b:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav-m{display:none}
+.nav-g.open .nav-m{display:block}
+.nav-g.open .nav-b::after{rotate:225deg;margin-top:3px}
+@media(min-width:1201px){
+ .nav-m{position:absolute;top:100%;left:0;min-width:220px;padding:8px;background:#fff;border-radius:14px;box-shadow:0 22px 46px rgba(20,55,100,.22)}
+ .nav-g:hover .nav-m{display:block}
+ .nav .nav-m a{display:block;padding:11px 14px!important;border-radius:9px;animation:none!important;transform:none!important}
+ .nav .nav-m a::after{display:none!important}
+ .nav .nav-m a:hover{background:rgba(var(--accent-rgb),.09);color:var(--accent-dark)}}
+@media(max-width:1200px){
+ .bar.open .nav{max-height:calc(100dvh - var(--bar-h));overflow:auto}
+ .nav-b{width:100%;justify-content:space-between;padding:14px 4px 14px 0;border-bottom:1px solid var(--line)}
+ .nav .nav-m a{display:block;padding:13px 0 13px 18px}}
 
 /* uzorak travnjaka i linija igrališta */
 .pitch{position:relative;background:var(--brand);color:#fff;overflow:hidden;isolation:isolate}
@@ -80,6 +103,7 @@ p{margin:0}
 /* mali naslov iznad naslova */
 .eyebrow{display:inline-flex;align-items:center;gap:12px;font:600 .8rem var(--f-b);text-transform:uppercase;letter-spacing:.22em;color:var(--accent)}
 .eyebrow::before{content:"";width:34px;height:2px;background:currentColor}
+.pitch .eyebrow{color:#fff}.pitch .eyebrow::before{background:var(--accent)}
 
 /* sekcije */
 section{padding-block:96px}
@@ -94,7 +118,7 @@ section{padding-block:96px}
 .sp-strip h3{font:600 .78rem var(--f-b);letter-spacing:.2em;text-align:center;color:var(--muted);margin-bottom:22px}
 .sp-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 @media(max-width:860px){.sp-row{grid-template-columns:repeat(3,1fr)}}
-.sp-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:2/1;border-radius:10px;border:1px dashed #cdd3dd;color:#97a0b0;text-decoration:none;transition:border-color .2s,color .2s,transform .2s;background:#fafbfc}
+.sp-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:2/1;border-radius:10px;border:1px dashed #c3c9d2;color:#97a0b0;text-decoration:none;transition:border-color .2s,color .2s,transform .2s;background:#e4e7eb}
 .sp-logo:hover{border-color:var(--accent);color:var(--brand);transform:translateY(-2px)}
 .sp-logo img{max-width:80%;max-height:70%;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}
 .sp-logo:hover img{filter:none;opacity:1}
@@ -115,7 +139,7 @@ a.card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;back
 a.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,37,69,.1)}
 a.card:hover::before{transform:scaleX(1)}
 a.card p{flex:1;margin-bottom:12px}
-.ic{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;background:rgba(212,167,44,.14);color:var(--accent);margin-bottom:14px}
+.ic{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;background:rgba(var(--accent-rgb),.12);color:var(--accent);margin-bottom:14px}
 .ic svg{width:28px;height:28px}
 .tag{font:600 .72rem var(--f-b);text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}
 
@@ -161,12 +185,13 @@ td.n,th.n{text-align:right}
 td.n{font:700 1.15rem var(--f-d);color:var(--brand)}
 
 /* podnožje */
-footer{background:#06162b;color:rgba(255,255,255,.7);font-size:.93rem}
+footer{background:var(--brand-deep);color:rgba(255,255,255,.7);font-size:.93rem}
 footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-block:70px 40px}
 footer h4{font-size:1.05rem;color:#fff;letter-spacing:.08em;margin-bottom:16px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--accent)}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer .f-cols{grid-template-columns:1fr 1fr}
 .f-brand{display:flex;gap:14px;align-items:center;margin-bottom:16px;color:#fff}
 .f-brand svg{width:52px;height:62px}
 .f-brand b{font:700 1.6rem var(--f-d);text-transform:uppercase}

@@ -9,7 +9,8 @@ var CLUB={
  ages:["Seniori","Juniori (U-19)","Kadeti (U-17)","Stariji pioniri (U-15)","Mlađi pioniri (U-13)","Limači (U-11)","Početnici (U-9)","Prstići (U-7)"],
  /* link Google skripte za sadržaj (apps-script/sadrzaj.gs), završava na /exec.
     Odatle dolaze obavijesti, utakmice, treninzi, tablice i galerija. Dok je prazno, prikazuju se primjeri iz js/primjer.js. */
- api:"",
+ api:"https://script.google.com/macros/s/AKfycbybBYTvCcElYceZ1x4XoFbz0Oz5PocqJmraSXGHfoYweB0fDU0MvFYehk6Wk4Ke2ryQ/exec",
+ demo:true /* samo za pokaznu stranicu: cjeline u koje klub još ništa nije poslao prikazuju primjere. Za pravi klub obavezno false. */,
  contact:{addr:"Ulica sportaša 1, 10000 Zagreb",email:"info@nkstandard.hr",phone:"+385 1 234 5678",facebook:"#",
   map:"Zagreb, Hrvatska" /* pojam za kartu: adresa ili naziv igrališta */,
   formKey:"a8193372-2185-4764-a18d-85cfd5898d7d" /* Access Key s web3forms.com: određuje na koji e-mail stižu poruke s kontakt obrasca (smije biti javan); dok je prazno, obrazac ne šalje */,

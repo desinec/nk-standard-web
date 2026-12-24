@@ -38,7 +38,7 @@ Sve možete ispraviti i izravno u Google tablici; stupac „Objavi od” mora os
 2. Na vrhu skripte uredite `POSTAVKE`: naziv kluba, odgodu i limit (Prvotimac 30, Zlatna lopta 100).
 3. Odaberite funkciju `postavi`, kliknite **Pokreni** i odobrite pristup. U zapisniku se ispišu poveznica na tablicu i **kod za klub**.
 4. **Implementiraj → Nova implementacija → Web-aplikacija**. Izvršava se kao: **Ja**. Pristup ima: **Svi**.
-5. Kopirajte link koji završava na `/exec` i upišite ga u `js/club.js` kao `api:"…"`. Primjeri tada nestaju i prikazuje se pravi sadržaj.
+5. Kopirajte link koji završava na `/exec` i upišite ga u `js/club.js` kao `api:"…"`, a `demo` postavite na `false`. Primjeri tada nestaju i prikazuje se pravi sadržaj.
 6. Pošaljite klubu adresu `…/posalji.html` i kod. Kod ne upisujte u datoteke na GitHubu.
 
 Svaki klub treba svoju kopiju skripte. Ako kod dođe u krive ruke, pokrenite funkciju `promijeniKod`.

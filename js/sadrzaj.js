@@ -18,7 +18,8 @@ function fmtLong(s){var d=dt(s);return d?d.getDate()+". "+(d.getMonth()+1)+". "+
 /* render(podaci) se pozove odmah sa zadnjim poznatim sadržajem, pa opet ako je u međuvremenu stiglo nešto novo */
 var req=null;
 function load(){return req||(req=fetch(CLUB.api).then(function(r){return r.json()}).then(function(j){if(!j.success)throw new Error(j.message||"Greška");return j}))}
-function live(box,render){
+function live(box,crtaj){
+ var render=function(j){if(CLUB.demo&&window.PRIMJER){var o={};Object.keys(j).forEach(function(k){o[k]=Array.isArray(j[k])&&!j[k].length&&window.PRIMJER[k]||j[k]});j=o}crtaj(j)};
  if(!CLUB.api){render(window.PRIMJER);return}
  var old=null;try{old=localStorage.getItem(KEY)}catch(e){}
  if(old)try{render(JSON.parse(old))}catch(e){old=null}

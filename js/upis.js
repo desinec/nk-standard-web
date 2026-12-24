@@ -67,7 +67,7 @@ function progress(){var done=req.filter(function(f){return f.type==="checkbox"?f
 form.addEventListener("input",progress);form.addEventListener("change",progress);progress();
 
 /* konfeti kad je prijava poslana (događaj šalje js/skola-nogometa.js) */
-var conf=$("confetti"),cols=["#3a7fc1","#5b9bd8","#ff4f5e","#ff8a94","#ffd166"];
+var conf=$("confetti"),cols=["--brand","--brand-2","--accent","--accent-2"].map(function(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}).concat("#ffd166");
 form.addEventListener("poslano",function(){if(steps[0])steps[0].classList.add("done");if(calm||!conf)return;conf.textContent="";
  for(var i=0;i<18;i++){var s=el("i");var a=(i/18)*Math.PI*2+Math.random()*.4,d=70+Math.random()*70;
   s.style.setProperty("--x",Math.round(Math.cos(a)*d)+"px");s.style.setProperty("--y",Math.round(Math.sin(a)*d-30)+"px");

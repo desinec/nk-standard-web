@@ -294,7 +294,7 @@ onScroll();
  var cv = document.createElement("canvas"); cv.className = "confetti"; cv.setAttribute("aria-hidden", "true");
  cta.appendChild(cv);
  var ctx = cv.getContext("2d"), parts = [], raf = 0;
- var COLORS = ["#ff4f5e", "#ffffff", "#ff8a94", "#79b2e8", "#ffd1d5", "#3a7fc1"];
+ var COLORS = ["--accent", "--accent-2", "--brand", "--brand-2"].map(function (v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }).concat("#ffffff");
  function burst(x, y, n, vxMin, vxMax, vyMin, vyMax){
   for (var i = 0; i < n; i++) parts.push({
    x: x, y: y, vx: vxMin + Math.random() * (vxMax - vxMin), vy: vyMin + Math.random() * (vyMax - vyMin),

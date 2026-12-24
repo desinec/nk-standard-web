@@ -9,7 +9,7 @@ var CLUB={
  name:"NK Standard",
  year:1950 /* godina osnutka; iz nje se računaju i "76 godina", "više od 70 godina"... */,
  crest:"" /* slika grba, npr. "slike/grb.png" (najbolje PNG ili SVG s prozirnom pozadinom); dok je prazno, crta se grb s imenom i godinom */,
- site:"" /* adresa stranice kad je objavljena, npr. "https://www.nk-klub.hr"; potrebna za sliku pri dijeljenju linka */,
+ site:"https://desinec.github.io/nk-standard-web" /* adresa stranice kad je objavljena, npr. "https://www.nk-klub.hr"; potrebna za sliku pri dijeljenju linka */,
  team:"Standard" /* dio imena po kojem se prepoznaje naš klub u utakmicama i tablicama */,
  ages:["Seniori","Juniori (U-19)","Kadeti (U-17)","Stariji pioniri (U-15)","Mlađi pioniri (U-13)","Limači (U-11)","Početnici (U-9)","Prstići (U-7)"],
  /* link Google skripte za sadržaj (apps-script/sadrzaj.gs), završava na /exec.

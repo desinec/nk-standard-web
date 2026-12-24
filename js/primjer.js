@@ -6,7 +6,7 @@ function d(n){var x=new Date();x.setDate(x.getDate()+n);return x.getFullYear()+"
 /* n tjedana od najbliže subote (0 = subota koja dolazi) */
 function sub(n){return d((6-new Date().getDay()+7)%7+n*7)}
 function f(id){return "https://images.unsplash.com/"+id+"?w=1200&q=70&auto=format&fit=crop"}
-var K="NK Standard",L="Županijska liga",P=["photo-1522778119026-d647f0596c20","photo-1574629810360-7efbbe195018","photo-1526232761682-d26e03ac148e","photo-1604651684573-05470013b3b9","photo-1622659097509-4d56de14539e","photo-1526495959496-614af90aec86","photo-1622659097972-68f1d8c1829f","photo-1680024439029-d7d4b7f4cba1","photo-1614982515550-9bfde7c1c677","photo-1598880513655-d1c6d4b2dfbf"].map(f);
+var K=CLUB.name,L="Županijska liga",P=["photo-1522778119026-d647f0596c20","photo-1574629810360-7efbbe195018","photo-1526232761682-d26e03ac148e","photo-1604651684573-05470013b3b9","photo-1622659097509-4d56de14539e","photo-1526495959496-614af90aec86","photo-1622659097972-68f1d8c1829f","photo-1680024439029-d7d4b7f4cba1","photo-1614982515550-9bfde7c1c677","photo-1598880513655-d1c6d4b2dfbf"].map(f);
 function m(id,age,comp,round,date,time,home,away,result){return {id:"m"+id,age:age,comp:comp,round:String(round),date:date,time:time,place:home===K?"Igralište kluba":"Gostovanje",home:home,away:away,result:result||""}}
 function t(id,age,day,time){return {id:"t"+id,age:age,day:day,time:time,place:"Glavno igralište",note:""}}
 window.PRIMJER={

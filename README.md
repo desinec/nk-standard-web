@@ -10,16 +10,25 @@ Za pregled dvaput kliknite `index.html`. Ništa ne treba instalirati.
 
 | Što | Gdje |
 |---|---|
-| Naziv, kontakt, sponzori, IBAN, članarine, treneri, seniori, dokumenti, česta pitanja | `js/club.js` |
+| Naziv, godina osnutka, grb, adresa stranice, kontakt, sponzori, IBAN, članarine, treneri, seniori, dokumenti, česta pitanja | `js/club.js` |
 | Postava seniora na terenu, statistike i slike igrača | `js/club.js`: `formation`, `lineup` i `squad` |
 | Boje kluba (za sve stranice) | vrh datoteke `css/style.css` (uz boju promijenite i njezin `-rgb` zapis) |
-| Grb, izbornik, podnožje | `js/layout.js` |
+| Grb kao slika | u mapu `slike/`, pa `crest:"slike/grb.png"` u `js/club.js` |
+| Izbornik, podnožje | `js/layout.js` |
 | Uzrasti i opisi u školi nogometa | `js/skola-nogometa.js` |
 | Obavijesti, utakmice, treninzi, tablice, galerija | šalje klub preko `posalji.html` (vidi dolje) |
 | Primjeri sadržaja za pokaznu stranicu | `js/primjer.js` |
-| Obrasci za preuzimanje | `dokumenti/*.html`, zatim Ispis → Spremi kao PDF pod istim imenom |
+| Obrasci za preuzimanje | `dokumenti/*.html`, zatim obrišite stari PDF i pokrenite `python alati/pripremi.py` |
 
-Naziv kluba piše i u tekstovima: u `.html` datotekama i `js/layout.js` zamijenite „NK Standard”.
+## Novi klub u tri koraka
+
+1. U `js/club.js` upišite `name`, `team`, `year`, `crest`, `site`, `contact` i `pay`. Boje su na vrhu `css/style.css`.
+2. Pokrenite `python alati/pripremi.py`. Složi ikonu u kartici preglednika, sliku za dijeljenje linka i PDF obrasce s novim nazivom.
+3. Pročitajte priču kluba, vremensku crtu i brojke u `o-klubu.html`, `index.html` i `skola-nogometa.html`: to je za svaki klub drugačije.
+
+U tekstu stranice `<bdi data-k="ime">` znači „ovdje dođe naziv iz `js/club.js`” (isto i `od`, `godina`, `desetljeca`).
+Slika pri dijeljenju linka radi tek kad je stranica objavljena i `site` upisan. Nakon toga pokrenite korak 2 ponovno.
+
 Obrasci u mapi `dokumenti/` su predlošci. Klub ih treba pregledati prije korištenja.
 
 ## Kako sadržaj dolazi na stranicu

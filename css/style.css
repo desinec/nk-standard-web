@@ -53,6 +53,7 @@ p{margin:0}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--brand);margin-right:auto}
 .brand svg{width:44px;height:53px;flex:none}
 .brand b{display:block;font:700 1.45rem/1 var(--f-d);text-transform:uppercase;letter-spacing:.02em}
+.brand b.dugo{font-size:1.12rem;max-width:15em}
 .brand small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 .nav{display:flex;align-items:center;gap:4px}
 .nav a{font:600 .8rem var(--f-b);text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:var(--ink);padding:10px 7px;position:relative;white-space:nowrap}

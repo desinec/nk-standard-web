@@ -6,17 +6,28 @@
    ========================================================= */
 (function(){
 "use strict";
-var SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="crest" viewBox="0 0 100 120">
+/* podaci iz js/club.js: svaki <... data-k="ime"> u stranici dobije vrijednost odavde */
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+var IME = CLUB.name, GOD = Number(CLUB.year), STAR = new Date().getFullYear() - GOD, RIJECI = IME.split(/\s+/);
+var K = { ime: IME, IME: IME.toUpperCase(), prvi: RIJECI[0], ostalo: RIJECI.slice(1).join(" "), godina: GOD, od: GOD + ".", starost: STAR,
+ desetljeca: STAR < 10 ? STAR : Math.floor(STAR / 10) * 10 };
+K.plus = K.desetljeca + "+";
+/* naslov kartice preglednika: u datoteci piše naziv upisan alatom, pa vrijedi i dok se alat ne pokrene */
+var staro = document.querySelector('meta[property="og:site_name"]');
+if (staro && staro.content !== IME) document.title = document.title.split(staro.content).join(IME);
+
+var GRB = CLUB.crest ? `<image href="${esc(CLUB.crest)}" width="100" height="120"/>` : `
   <path d="M50 3 L94 15 V58 C94 88 73 106 50 118 C27 106 6 88 6 58 V15 Z" style="fill:var(--accent)"/>
   <path d="M50 9.5 L88 20 V58 C88 84 70 100 50 111 C30 100 12 84 12 58 V20 Z" style="fill:var(--brand)"/>
   <path d="M15 24 L50 14.5 L85 24 V40 H15 Z" fill="#fff"/>
-  <text x="50" y="35" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="700" font-size="11" textLength="62" lengthAdjust="spacingAndGlyphs" style="fill:var(--brand)">NK STANDARD</text>
+  <text x="50" y="35" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="700" font-size="${IME.length > 12 ? Math.max(6.5, 132 / IME.length).toFixed(1) : 11}" textLength="62" lengthAdjust="spacingAndGlyphs" style="fill:var(--brand)">${esc(K.IME)}</text>
   <circle cx="50" cy="64" r="17" fill="#fff"/>
   <polygon points="50,58 55.7,62.1 53.5,68.9 46.5,68.9 44.3,62.1" style="fill:var(--brand)"/>
   <g style="stroke:var(--brand)" stroke-width="1.6" fill="none"><path d="M50 58V47M55.7 62.1L66.2 58.7M53.5 68.9L60 77.8M46.5 68.9L40 77.8M44.3 62.1L33.8 58.7"/></g>
-  <text x="50" y="99" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="700" font-size="11" letter-spacing="1.5" style="fill:var(--accent)">1950</text>
- </symbol>
+  <text x="50" y="99" text-anchor="middle" font-family="Oswald,Arial Narrow,sans-serif" font-weight="700" font-size="11" letter-spacing="1.5" style="fill:var(--accent)">${GOD}</text>`;
+
+var SPRITE = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="crest" viewBox="0 0 100 120">${GRB}</symbol>
  <symbol id="lines" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
   <g fill="none" stroke="#fff" stroke-width="3"><rect x="40" y="40" width="1120" height="620"/><path d="M600 40V660"/><circle cx="600" cy="350" r="110"/><rect x="40" y="200" width="170" height="300"/><rect x="990" y="200" width="170" height="300"/><rect x="40" y="275" width="60" height="150"/><rect x="1100" y="275" width="60" height="150"/><path d="M210 290a80 80 0 0 1 0 120M990 290a80 80 0 0 0 0 120"/></g>
  </symbol>
@@ -38,9 +49,9 @@ var HEADER = `<div class="topbar"><div class="wrap">
 </div></div>
 
 <header class="bar" id="bar"><div class="wrap">
- <a class="brand" href="index.html" aria-label="NK Standard, početna stranica">
+ <a class="brand" href="index.html" aria-label="${esc(IME)}, početna stranica">
   <svg aria-hidden="true"><use href="#crest"/></svg>
-  <span><b>NK Standard</b><small>Nogometni klub · od 1950.</small></span>
+  <span><b${IME.length > 14 ? ' class="dugo"' : ''}>${esc(IME)}</b><small>Nogometni klub · od ${GOD}.</small></span>
  </a>
  <button class="burger" id="burger" aria-label="Izbornik" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
  <nav class="nav" id="nav" aria-label="Glavni izbornik">
@@ -61,8 +72,8 @@ var HEADER = `<div class="topbar"><div class="wrap">
 var FOOTER = `<footer>
  <div class="wrap">
   <div>
-   <div class="f-brand"><svg aria-hidden="true"><use href="#crest"/></svg><b>NK Standard</b></div>
-   <p style="max-width:36ch">Nogometni klub s tradicijom od 1950. Klub našeg mjesta, naše djece i naših navijača.</p>
+   <div class="f-brand"><svg aria-hidden="true"><use href="#crest"/></svg><b>${esc(IME)}</b></div>
+   <p style="max-width:36ch">Nogometni klub s tradicijom od ${GOD}. Klub našeg mjesta, naše djece i naših navijača.</p>
   </div>
   <div>
    <h4>Stranice</h4>
@@ -73,7 +84,7 @@ var FOOTER = `<footer>
    <ul><li class="ct-addr"></li><li class="ct-email"></li><li class="ct-phone"></li><li><a class="ct-fb" href="#" target="_blank" rel="noopener">Facebook stranica kluba</a></li></ul>
   </div>
  </div>
- <div class="f-bot"><div class="wrap"><span>© <span id="yr"></span> NK Standard. Sva prava pridržana.</span><span>Predložak · paket Standard</span></div></div>
+ <div class="f-bot"><div class="wrap"><span>© <span id="yr"></span> ${esc(IME)}. Sva prava pridržana.</span><span>Predložak · paket Standard</span></div></div>
 </footer>`;
 
 function put(name, html){
@@ -83,4 +94,8 @@ function put(name, html){
 document.body.insertAdjacentHTML("afterbegin", SPRITE);
 put("header", HEADER);
 put("footer", FOOTER);
+/* dugo ime: naslov na Početnoj je manji da stane u dva retka */
+if (IME.length > 14 && document.querySelector(".hero-title")) document.querySelector(".hero-title").classList.add("dugo");
+Array.prototype.forEach.call(document.querySelectorAll("[data-k]"), function(n){
+ var v = String(K[n.getAttribute("data-k")]); n.textContent = v; if (n.hasAttribute("data-count")) n.setAttribute("data-count", v.replace(/\D/g, "")); });
 })();

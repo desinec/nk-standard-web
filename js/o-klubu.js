@@ -6,16 +6,20 @@ var hasIO="IntersectionObserver" in window;
 function onView(node,fn,th){if(!node)return;if(!hasIO||calm){fn();return}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){fn();io.disconnect()}})},{threshold:th||.3});io.observe(node)}
 
-/* godine kluba računaju se same (od 1950.) */
-var years=new Date().getFullYear()-1950;
+/* godine kluba računaju se same iz CLUB.year */
+var years=new Date().getFullYear()-CLUB.year;
 document.querySelectorAll('.num[data-n="years"]').forEach(function(n){n.dataset.n=String(years);n.textContent=String(years)});
 
-/* brojke se odbroje kad dođu na ekran; godina 1987 kreće od 1950 da ne broji od nule */
-function count(n){var to=Number(n.dataset.n),from=to>1900?1950:0,t0=null,dur=1400;
+/* brojke se odbroje kad dođu na ekran; godina naslova kreće od godine osnutka da ne broji od nule */
+function count(n){var to=Number(n.dataset.n),from=to>1900?Math.min(CLUB.year,to):0,t0=null,dur=1400;
  if(calm){n.textContent=String(to);return}
  function step(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);n.textContent=String(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(step)}
  n.textContent=String(from);requestAnimationFrame(step)}
 onView(document.querySelector(".stats"),function(){document.querySelectorAll(".stats .num").forEach(count)},.4);
+
+/* pečat: tekst točno ispuni krug bez obzira na duljinu imena */
+var tp=document.querySelector(".seal-ring textPath");
+if(tp){var krug=2*Math.PI*78-4,n=tp.textContent.trim().length;if(n>39)tp.parentNode.style.fontSize=Math.max(9,15.5*39/n)+"px";tp.setAttribute("textLength",krug);tp.setAttribute("lengthAdjust","spacing")}
 
 /* vremenska crta: crta se iscrta, a kartice i točke se redom pojave */
 var tl=document.getElementById("tl");

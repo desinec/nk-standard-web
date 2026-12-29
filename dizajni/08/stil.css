@@ -1,0 +1,32 @@
+/* Dizajn 8: Velika slova. Crvena, bijela i tekst preko cijele širine. */
+html.dz8{--f-d:"Rethink Sans",system-ui,sans-serif;--f-b:"Rethink Sans",system-ui,sans-serif;--hw:700;--hls:-.055em;--hlh:.92;
+ --bg:#f1f1f2;--card:#e5e5e7;--sf:#fff;--ink:#17181b;--muted:#54575e;--line:#d5d6d9;--l2:#c0c2c7;--ac:#c01620;--rad:12px;--rbtn:999px;--rf:10px;
+ --n-bg:#c81d27;--n-ink:#fff;--n-line:transparent;--n-act:#fff;--n-menu:#c81d27;--n-menuink:#fff;--p-bg:#17181b;--tb-bg:#c81d27;--tb-inv:#c81d27;--f-bg:#17181b;--b-bg:#17181b;--foc:#17181b;--h1:clamp(3.6rem,13.4vw,12rem);--tb-y:clamp(40px,6vw,84px)}
+.dz8 .topbar{display:none}.dz8 .bar{--foc:#fff}
+.dz8 .hero8{background:#c81d27;color:#fff;padding:0}
+.dz8 .hero8 .wrap{min-height:min(calc(100vh - 76px),880px);display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(10px,2vh,24px) clamp(28px,5vh,52px);gap:36px}
+.dz8 .hero8 h1{font-size:clamp(4.4rem,min(20.4vw,35vh),18.6rem);line-height:.78;letter-spacing:-.085em;margin-left:-.055em;padding-top:.06em}
+.dz8 .dn{display:grid;grid-template-columns:1fr 1.6fr auto;gap:18px 44px;align-items:end}.dz8 .trd{font-size:1.4rem;font-weight:600;letter-spacing:-.02em;align-self:start}.dz8 .uv{max-width:50ch;line-height:1.5;align-self:start;font-size:1.08rem}
+.dz8 .hero8 .btn:not(.drugi){background:#fff;color:#17181b}
+/* popis golemih redova */
+.dz8 .vel{background:#17181b;color:#fff;overflow:clip;isolation:isolate;padding-block:clamp(50px,7vw,96px)}
+.dz8 .sli{position:absolute;inset:0;z-index:-1}.dz8 .sli img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .6s ease,transform 1.4s var(--ez)}.dz8 .sli img.on{opacity:.62;transform:none}
+.dz8 .uvd{color:#c9ccd2;margin-bottom:18px;font-size:1.12rem}
+.dz8 .vel a{display:flex;justify-content:space-between;align-items:end;gap:10px 40px;padding:clamp(14px,1.8vw,24px) 0;border-top:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none}
+.dz8 .vel a b{font:700 clamp(2.7rem,8.6vw,8.2rem)/.92 var(--f-d);letter-spacing:-.07em;transition:opacity .4s,transform .7s var(--ez)}
+.dz8 .vel a span{flex:0 0 250px;color:#d9dbdf;line-height:1.45;padding-bottom:.5em;transition:opacity .4s}
+@media(hover:hover){.dz8 .vel.ot a:not(:hover):not(:focus-visible) :is(b,span){opacity:.4}.dz8 .vel a:hover b{transform:translateX(.12em)}}
+.dz8 .ut{padding-bottom:0}
+.dz8 .po{font-size:clamp(3.6rem,15.2vw,14rem)!important;line-height:.8;letter-spacing:-.085em!important;margin-left:-.05em;white-space:nowrap;overflow-wrap:normal}
+.dz8 .po span{display:inline-block;transform:translateX(calc((1 - var(--p,1))*16vw))}
+.dz8 .klb,.dz8 .skl{overflow:clip}
+.dz8 .dvo{display:grid;grid-template-columns:1.2fr 1fr;gap:30px clamp(36px,7vw,110px);margin-top:clamp(36px,5vw,70px)}.dz8 .dvo .x-p{font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.45;color:var(--ink)}.dz8 .dvo .x-st{margin-bottom:28px}.dz8 .dvo dd{font-size:clamp(3.6rem,7vw,6rem);letter-spacing:-.07em}
+.dz8 .skl{padding-top:0}.dz8 .skl figure{height:min(74vh,660px);border-radius:var(--rad);margin-top:clamp(30px,4vw,56px)}.dz8 .skl img{object-position:50% 35%;transition:transform 2.2s var(--ez)}.dz8 .skl figure:not(.vid) img{transform:scale(1.12)}
+.dz8 main h2{font-size:clamp(2.7rem,7vw,6.2rem);letter-spacing:-.07em}
+.dz8 .nov{background:var(--card)}
+.dz8 .kr{background:#c81d27;color:#fff}.dz8 .kr h2{font-size:clamp(3.8rem,14vw,13rem);line-height:.8;margin-left:-.05em}.dz8 .kr .rv:last-child{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap;margin-top:44px}.dz8 .kr p{max-width:44ch;font-size:1.15rem;line-height:1.5}.dz8 .kr .btn{background:#fff;color:#17181b}
+@media(max-width:860px){.dz8 .dn,.dz8 .dvo{grid-template-columns:1fr}.dz8 .hero8 h1{font-size:23.5vw}.dz8 .vel a{display:block;padding:18px 0 20px}.dz8 .vel a b{display:block;font-size:clamp(2.6rem,12.4vw,5.6rem)}.dz8 .vel a span{display:block;margin-top:12px;padding:0}.dz8 .skl figure{height:70vw}.dz8 .po{font-size:16.4vw!important}}
+html.dz8 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero){background:#c81d27}
+html.dz8 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero) h1{letter-spacing:-.08em;line-height:.84;margin-left:-.05em}
+html.dz8 :is(.st-hero,.ok-hero,.sn-hero) .btn:not(.ghost){background:#fff;color:#17181b}
+html.dz8 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero) p{margin-top:clamp(24px,2.6vw,40px)}

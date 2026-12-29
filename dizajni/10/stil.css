@@ -1,0 +1,38 @@
+/* Dizajn 10: Prijenos uživo. Televizijske grafike: crveno polje s grbom, bijelo s imenom, crno s podatkom. */
+html.dz10{--f-d:"Big Shoulders Display","Arial Narrow",sans-serif;--f-b:"Manrope",system-ui,sans-serif;--hw:800;--hls:-.005em;--hlh:1;--hcase:uppercase;
+ --bg:#e6e7e9;--card:#f1f1f3;--sf:#fff;--ink:#17191d;--muted:#555a63;--line:#d2d4d8;--l2:#bfc2c8;--ac:#bd1721;--rad:0px;--rbtn:0px;--rf:0px;
+ --n-bg:#fff;--n-line:var(--line);--p-bg:#17191d;--tb-bg:#17191d;--tb-ov:linear-gradient(rgba(23,25,29,.15),rgba(23,25,29,.1));--tb-inv:#17191d;--f-bg:#17191d;--b-bg:#d41f2a}
+.dz10 .topbar{display:none}
+.dz10 .hero10{padding:0;overflow:clip;background:#17191d}.dz10 .hero10 figure{position:absolute;inset:0;margin:0}.dz10 .hero10 img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:dz10z 7s var(--ez) both}
+@keyframes dz10z{from{transform:scale(1.09)}}
+.dz10 .hero10 .wrap{position:relative;min-height:min(calc(100vh - 220px),720px);display:flex;align-items:flex-end;padding-bottom:clamp(24px,5vh,56px)}
+/* donja trećina */
+.dz10 .don{display:grid;grid-template-columns:auto auto;width:fit-content;max-width:100%}
+.dz10 .gg{background:#d41f2a;display:grid;place-items:center;padding:0 clamp(14px,2vw,30px);grid-row:span 2}.dz10 .gg svg{width:clamp(48px,6.6vw,96px);height:auto;aspect-ratio:100/120}
+.dz10 .gn{background:#fff;color:#17191d;font:900 clamp(3rem,9.6vw,8.8rem)/.86 var(--f-d);text-transform:uppercase;letter-spacing:-.01em;padding:.12em .2em .1em;margin:0;white-space:nowrap}
+.dz10 .gs{background:#17191d;color:#fff;font:700 clamp(1.1rem,2.1vw,1.9rem)/1 var(--f-d);padding:.55em .95em;margin:0;letter-spacing:.01em}
+.dz10 .don>*{animation:dz10w .8s cubic-bezier(.7,0,.15,1) both}.dz10 .don .gg{animation-delay:.25s}.dz10 .don .gn{animation-delay:.45s}.dz10 .don .gs{animation-delay:.75s}
+@keyframes dz10w{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.dz10 .naj{background:#17191d;color:#fff;padding-block:24px}.dz10 .naj .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px 48px;flex-wrap:wrap}.dz10 .naj p{flex:1 1 380px;max-width:62ch;line-height:1.55}
+.dz10 .ut{padding-bottom:0}
+.dz10 .kad{padding:0;margin-top:clamp(60px,8vw,108px);overflow:clip}.dz10 .kad.dr{margin-top:0}
+.dz10 .kad figure{position:absolute;inset:0}.dz10 .kad img{height:116%;transform:translateY(calc(var(--p,.5)*-12%))}
+.dz10 .kad .wrap{position:relative;min-height:min(94vh,820px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-block:90px clamp(28px,5vh,60px);gap:8px}.dz10 .dr .wrap{align-items:flex-end;min-height:min(88vh,760px)}
+.dz10 .gr{width:min(100%,690px);clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.7,0,.15,1)}.dz10 .gr.vid{clip-path:inset(0)}
+.dz10 .gr h2{background:#d41f2a;color:#fff;padding:.24em .4em .2em;font-size:clamp(2.4rem,5.6vw,4.6rem)!important}.dz10 .gr h2 span{color:inherit}
+.dz10 .tz{background:#fff;padding:24px clamp(20px,2.4vw,30px) 28px}.dz10 .tz p{color:var(--muted);line-height:1.65;margin-bottom:18px}
+.dz10 .stat10{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.dz10 .stat10>div{background:#17191d;color:#fff;padding:18px 22px 16px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.7,0,.15,1) calc(.4s + var(--i)*.12s)}.dz10 .stat10.vid>div{clip-path:inset(0)}
+.dz10 .stat10 dd{margin:0;font:900 clamp(2.8rem,5vw,4.4rem)/.9 var(--f-d)}.dz10 .stat10 dt{color:#d0d3d8}
+.dz10 main h2{font-size:clamp(2.7rem,6vw,5.2rem);font-weight:900}
+.dz10 .sve .x-p{max-width:34ch}
+.dz10 .ras{display:grid;gap:8px}.dz10 .ras a{display:grid;grid-template-columns:86px minmax(240px,1fr) 1.4fr auto;align-items:stretch;background:#fff;color:var(--ink);text-decoration:none}
+.dz10 .ras .i{display:grid;place-items:center;background:#17191d;color:#fff;transition:background .35s}.dz10 .ras svg{width:34px;height:34px}.dz10 .ras b{font:800 clamp(1.6rem,2.6vw,2.2rem)/1 var(--f-d);text-transform:uppercase;padding:28px 24px;align-self:center}.dz10 .ras .o{color:var(--muted);align-self:center;padding:14px 20px 14px 0}.dz10 .ras i{display:grid;place-items:center;font:800 1.25rem/1 var(--f-d);font-style:normal;color:var(--ac);padding:0 28px;min-width:180px;border-left:1px solid var(--line);transition:background .35s,color .35s}
+@media(hover:hover){.dz10 .ras a:hover .i{background:#d41f2a}.dz10 .ras a:hover i{background:#d41f2a;color:#fff}}
+.dz10 .kr{background:#d41f2a;color:#fff;text-align:center}.dz10 .kr h2{font-size:clamp(3.4rem,10vw,9rem);line-height:.86}.dz10 .kr .x-p{color:#fff;margin:20px auto 28px}.dz10 .kr .btn{background:#17191d}
+@media(max-width:860px){.dz10 .hero10 .wrap{min-height:58vh}.dz10 .gn{font-size:clamp(2.6rem,14vw,7rem)}.dz10 .stat10{grid-template-columns:1fr 1fr}.dz10 .ras a{grid-template-columns:64px 1fr}.dz10 .ras .i{grid-row:span 2}.dz10 .ras b{padding:18px 18px 4px}.dz10 .ras .o{padding:0 18px 18px}.dz10 .ras i{display:none}}
+/* podstranice: fotografija i donja trećina s naslovom */
+html.dz10 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero) .wrap{padding-block:clamp(110px,19vw,270px) clamp(22px,3vw,40px)}
+html.dz10 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero) .crumbs{width:fit-content;background:#d41f2a;padding:8px 16px;opacity:1}
+html.dz10 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero) h1{width:fit-content;background:#fff;color:#17191d;padding:.12em .24em .08em;margin:0;font-weight:900}
+html.dz10 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero) p{width:fit-content;background:#17191d;opacity:1;margin:0;padding:12px 18px}
+html.dz10 :is(.st-sub,.sn-hero .acts){background:#17191d;width:fit-content;margin:0;padding:12px 18px}

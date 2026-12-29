@@ -1,0 +1,35 @@
+/* Dizajn 1: Semafor. Pločice s brojkama koje se preklope, ostalo mirna tablica. */
+html.dz1{--f-d:"Saira Semi Condensed","Arial Narrow",sans-serif;--f-b:"Saira",system-ui,sans-serif;--hw:600;--hls:-.025em;--hlh:1;
+ --bg:#e8e9eb;--card:#f3f4f5;--sf:#f8f8f9;--ink:#141619;--muted:#555a63;--line:#cfd2d6;--l2:#bfc3c9;--ac:#c11a24;--rad:8px;--rbtn:6px;--rf:6px;--h2s:inherit;
+ --n-bg:#141619;--n-ink:#f3f4f5;--n-line:#2b2f36;--n-act:#fff;--n-menu:#141619;--n-menuink:#f3f4f5;--p-bg:#1d2025;--p-ink:#f3f4f5;--tb-bg:#141619;--tb-inv:#141619;--f-bg:#141619;--b-bg:#d51f2a}
+.dz1 .topbar{display:none}
+.dz1 .hero1{background:#141619;color:#f3f4f5;padding:clamp(34px,5vh,60px) 0 clamp(30px,5vh,56px)}
+.dz1 .hero1 .wrap{display:grid;grid-template-columns:1fr auto;gap:clamp(28px,4vh,48px) clamp(30px,5vw,80px);align-items:center}
+.dz1 .hero1 h1{font-size:clamp(3.4rem,8.4vw,7.4rem);line-height:.88;letter-spacing:-.04em}
+.dz1 .trd{font-size:1.4rem;font-weight:500;margin-top:20px}.dz1 .uv{color:#b9bec7;max-width:46ch;margin:8px 0 26px;line-height:1.6}
+/* semafor */
+.dz1 .sem{display:grid;grid-template-columns:repeat(4,clamp(62px,9.6vw,132px));gap:8px;padding:12px;background:#0b0c0e;border-radius:14px;font:600 clamp(5.4rem,14.6vw,12.6rem)/1 var(--f-d);perspective:900px}
+.dz1 .sem span{position:relative;height:1.12em;border-radius:7px;background:linear-gradient(#2a2e35 0 49.6%,#0b0c0e 49.6% 50.4%,#23262c 50.4%);color:#fafafa;overflow:hidden}
+.dz1 .sem span b,.dz1 .sem span i{position:absolute;inset:0;display:grid;place-items:center;font:inherit;font-style:normal;letter-spacing:-.02em}
+.dz1 .sem span i{clip-path:inset(0 0 50% 0);background:#2a2e35;transform-origin:50% 50%;animation:dz1f .62s cubic-bezier(.35,.1,.25,1) calc(.35s + var(--i)*.16s) both}
+@keyframes dz1f{from{transform:rotateX(-96deg);filter:brightness(.4)}}
+.dz1 .sem span:nth-child(n+3){color:#ff4a53}
+.dz1 .utk{grid-column:1/-1}.dz1 .nx{border-radius:14px;padding:26px 24px 24px;border:1px solid #2b2f36}
+.dz1 .nx-h{color:#b9bec7}
+.dz1 main h2{font-size:clamp(2.4rem,5.4vw,4.6rem);letter-spacing:-.035em}
+.dz1 .klb .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,80px)}.dz1 .klb{background:var(--card)}.dz1 .klb .x-p{margin-bottom:22px}
+.dz1 .tab{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.dz1 .tab>div{background:#141619;color:#fff;border-radius:10px;padding:20px 22px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.dz1 .tab dt{color:#b9bec7}.dz1 .tab dd{margin:0;font:600 clamp(3.2rem,7vw,6rem)/.95 var(--f-d);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dz1 .sk{padding:0;min-height:min(90vh,780px);display:grid;align-items:end}.dz1 .sk .x-slika{position:absolute;inset:0}.dz1 .sk .x-slika img{object-position:50% 40%}
+.dz1 .sk .wrap{position:relative;padding-bottom:0}.dz1 .plo{background:var(--bg);width:min(100%,600px);padding:clamp(28px,4vw,52px) clamp(24px,4vw,52px) 0 0;border-radius:0 14px 0 0;margin-left:-24px;padding-left:24px}.dz1 .plo .x-p{margin:18px 0 26px}
+.dz1 .sve .x-p{max-width:32ch}
+.dz1 ul{list-style:none;margin:0;padding:0}.dz1 .sve li a{display:grid;grid-template-columns:44px 1.1fr 1.6fr auto;gap:24px;align-items:center;padding:24px 14px;border-top:1px solid var(--l2);text-decoration:none;color:var(--ink);transition:background .35s}
+.dz1 .sve li:last-child a{border-bottom:1px solid var(--l2)}.dz1 .sve svg{width:32px;height:32px;color:var(--ac)}.dz1 .sve b{font:600 clamp(1.5rem,2.3vw,2rem)/1.1 var(--f-d);letter-spacing:-.02em}.dz1 .sve span{color:var(--muted)}.dz1 .sve i{font-style:normal}
+@media(hover:hover){.dz1 .sve li a:hover{background:var(--sf)}}
+.dz1 .kr{background:#d01e29;color:#fff}.dz1 .kr .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:28px 60px;align-items:end}.dz1 .kr h2{font-size:clamp(3rem,8vw,7rem);line-height:.92}.dz1 .kr .x-p{color:#fff;margin-bottom:22px}.dz1 .kr .btn{background:#141619}
+@media(max-width:860px){.dz1 .hero1 .wrap,.dz1 .klb .wrap,.dz1 .kr .wrap{grid-template-columns:1fr}.dz1 .sem{order:-1;grid-template-columns:repeat(4,1fr);font-size:clamp(5.4rem,27vw,11rem)}.dz1 .tab{grid-template-columns:1fr 1fr}.dz1 .sve li a{grid-template-columns:36px 1fr;gap:6px 16px;padding:20px 0}.dz1 .sve li :is(span,i){grid-column:2;justify-self:start}.dz1 .sk{min-height:0;display:block}.dz1 .sk .x-slika{position:static;aspect-ratio:4/3}.dz1 .plo{margin:0;padding:36px 0 56px;width:100%}}
+/* podstranice: naslov na ploči, fotografija kao druga pločica */
+html.dz1 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero){background:linear-gradient(90deg,#141619 44%,rgba(20,22,25,.15)),var(--img,none) 70% 40%/cover,#141619}
+html.dz1 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero)::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:#0b0c0e;opacity:.55}
+html.dz1 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero) .wrap{position:relative;z-index:1}

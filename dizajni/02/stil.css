@@ -1,0 +1,34 @@
+/* Dizajn 2: Crvena točka. Bijelo, crno i jedan krug. */
+html.dz2{--f-d:"Hanken Grotesk",system-ui,sans-serif;--f-b:"Hanken Grotesk",system-ui,sans-serif;--hw:600;--hls:-.05em;--hlh:.96;
+ --bg:#fff;--card:#f4f4f5;--sf:#f4f4f5;--fld:#fff;--ink:#101113;--muted:#5d6067;--line:#dcdde0;--l2:#c4c6cb;--ac:#d0121d;--rad:0px;--rbtn:0px;--rf:0px;
+ --n-line:transparent;--p-bg:#101113;--f-bg:#101113;--b-bg:#101113;--h1:clamp(3.4rem,11vw,9.6rem);--k-sj:none}
+.dz2 .topbar{display:none}.dz2 .bar.sc{border-color:var(--line)}
+.dz2 .mr2{position:relative;overflow:clip;isolation:isolate}
+.dz2 .toc{position:absolute;z-index:-1;left:0;top:0;--d:clamp(230px,33vw,520px);width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;background:#e1141f;will-change:transform;animation:dz2t 1.2s ease both}
+@keyframes dz2t{from{opacity:0}}
+.dz2 .hero2{padding:0}.dz2 .hero2 .wrap{min-height:min(calc(100vh - 76px),900px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:40px clamp(32px,6vh,64px)}
+.dz2 .hero2 h1{font-size:clamp(4rem,17.4vw,16rem);line-height:.8;letter-spacing:-.075em;margin-left:-.05em}
+.dz2 .dn{display:grid;grid-template-columns:3fr 5fr auto;gap:18px 40px;align-items:end;margin-top:clamp(28px,5vh,52px);padding-top:20px;border-top:1.5px solid var(--ink)}
+.dz2 .trd{font-weight:600;font-size:1.15rem;align-self:start}.dz2 .uv{max-width:46ch;color:var(--ink);line-height:1.5;align-self:start}.dz2 .x-acts{align-items:center;gap:22px}
+.dz2 main h2{font-size:clamp(2.8rem,8.6vw,8rem);letter-spacing:-.07em;line-height:.88}
+.dz2 .klb{padding-block:clamp(110px,16vw,230px)}.dz2 .klb .wrap{display:grid;grid-template-columns:3fr 9fr;row-gap:44px}.dz2 .klb h2{grid-column:1/-1}.dz2 .klb .rv:last-child{grid-column:2;}
+.dz2 .x-p{color:var(--ink);font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.45;max-width:40ch;margin-bottom:22px}
+.dz2 .klb{color:var(--ink)}
+.dz2 .br{padding-block:0}.dz2 .br .wrap{display:grid;grid-template-columns:7fr 5fr}.dz2 .br .rv{border-top:1.5px solid var(--ink);padding-top:14px}
+.dz2 .br dd{margin:0;font:600 clamp(5rem,19vw,17rem)/.82 var(--f-d);letter-spacing:-.085em;margin-left:-.05em;padding-top:.08em}.dz2 .br dt{margin-top:22px;font-weight:500}
+.dz2 .sk .wrap{display:grid;grid-template-columns:3fr 4fr 5fr;gap:44px 0}.dz2 .sk figure{grid-column:2/-1;aspect-ratio:16/9}.dz2 .sk figure img{object-position:50% 45%}.dz2 .sk h2{grid-column:1/3;font-size:clamp(2.6rem,6vw,5.6rem)}.dz2 .sk .x-st{margin-bottom:28px}
+.dz2 .ut{padding-block:0}.dz2 .nx{padding-block:clamp(40px,6vw,80px)}
+.dz2 .glv h2,.dz2 .sve h2{font-size:clamp(2.6rem,6vw,5.6rem)}
+.dz2 .nc{background:none!important}.dz2 .nc-b{padding:18px 0 0}.dz2 .nc-d{left:0;top:0;border-radius:0;background:#fff;color:var(--ink)}
+.dz2 .sve .x-p{margin-top:20px}
+.dz2 .ce{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(40px,6vw,84px)}
+.dz2 .ce a{display:flex;flex-direction:column;align-items:flex-start;min-height:290px;border-top:1.5px solid var(--ink);padding-top:16px;text-decoration:none;color:var(--ink);background:linear-gradient(var(--card),var(--card)) 0 100%/100% 0 no-repeat;transition:background-size .6s var(--ez),opacity .9s ease,transform 1.1s var(--ez)}
+.dz2 .ce b{font-size:1.75rem;letter-spacing:-.045em;line-height:1;margin-bottom:auto}.dz2 .ce span{color:var(--muted);margin:30px 0 14px;line-height:1.45;padding-right:14px}.dz2 .ce i{font-style:normal;margin-bottom:16px}
+@media(hover:hover){.dz2 .ce a:hover{background-size:100% 100%}}
+.dz2 .kr{padding-block:clamp(110px,15vw,220px)}.dz2 .kr h2{font-size:clamp(3.2rem,11vw,10.4rem);max-width:7em}.dz2 .kr .x-p{margin:34px 0 26px}
+@media(max-width:860px){.dz2 .dn,.dz2 .klb .wrap,.dz2 .sk .wrap{grid-template-columns:1fr}.dz2 .klb .rv:last-child,.dz2 .sk figure,.dz2 .sk h2{grid-column:1}.dz2 .sk .wrap{gap:28px}.dz2 .ce{grid-template-columns:1fr 1fr}.dz2 .ce a{min-height:240px}.dz2 .hero2 h1{font-size:21.5vw}}
+@media(max-width:520px){.dz2 .ce{grid-template-columns:1fr;gap:0}.dz2 .ce a{min-height:0;padding:18px 0 8px}.dz2 .ce span{margin-top:12px}}
+/* podstranice: golem naslov i crveni krug */
+html.dz2 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero){isolation:isolate}
+html.dz2 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero)::before{content:"";position:absolute;z-index:-1;right:clamp(-60px,4vw,90px);top:-7vw;width:clamp(150px,22vw,330px);aspect-ratio:1;border-radius:50%;background:#e1141f}
+html.dz2 :is(.ph,.page-hero){border-bottom:0}

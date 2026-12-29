@@ -1,0 +1,35 @@
+/* Dizajn 6: Naslovnica. Crno-bijela fotografija, Bodoni i crvena samo na bitnom. */
+html.dz6{--f-d:"Bodoni Moda","Didot",Georgia,serif;--f-b:"Figtree",system-ui,sans-serif;--hw:400;--hls:-.035em;--hlh:1;
+ --bg:#f7f7f7;--card:#ececed;--sf:#fff;--ink:#111214;--muted:#585b62;--line:#d9dadc;--l2:#c3c5c9;--ac:#c4121d;--rad:0px;--rbtn:0px;--rf:0px;--k-sj:none;
+ --n-bg:#f7f7f7;--n-line:var(--line);--p-bg:#16171a;--tb-bg:#111214;--tb-ov:linear-gradient(90deg,rgba(17,18,20,.86),rgba(17,18,20,.28));--tb-inv:#111214;--f-bg:#111214;--b-bg:#c9141f;--h1:clamp(3.4rem,10vw,8.8rem)}
+.dz6 .topbar{display:none}
+.dz6.dz-poc .bar{position:fixed;inset:0 0 auto}.dz6.dz-poc.dz-vrh .bar:not(.open){background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}.dz6.dz-poc.dz-vrh{--n-act:#fff}
+.dz6 .brand b{font-size:1.4rem;font-weight:500}
+/* sve fotografije su crno-bijele, osim obavijesti */
+.dz6 main figure img{filter:grayscale(1) contrast(1.06)}
+.dz6 .hero6{padding:0;color:#fff;background:#111214;overflow:clip;isolation:isolate}
+.dz6 .hero6 figure{position:absolute;inset:0;margin:0;z-index:-1}.dz6 .hero6 img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;transform:scale(calc(1.02 + var(--p,0)*.1));animation:dzmek 1.4s ease both}
+.dz6 .hero6 figure::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(17,18,20,.5),transparent 24% 40%,rgba(17,18,20,.9))}
+.dz6 .hero6 .wrap{min-height:min(100vh,940px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:110px clamp(28px,5vh,52px)}
+.dz6 .hero6 h1{font-size:clamp(3.8rem,15.4vw,14.6rem);line-height:.86;letter-spacing:-.055em;white-space:nowrap;margin-left:-.04em}
+.dz6 .dn{display:grid;grid-template-columns:1fr 1.3fr;gap:20px 60px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.55)}
+.dz6 .trd{font:italic 400 clamp(1.6rem,2.8vw,2.5rem)/1.1 var(--f-d)}.dz6 .uv{line-height:1.6;max-width:56ch;margin-bottom:20px}
+.dz6 .cit{font:400 clamp(3rem,9.4vw,8.6rem)/.96 var(--f-d);letter-spacing:-.05em;color:var(--ink)}.dz6 .cit span{font-style:italic;color:var(--ac)}
+.dz6 .stp{columns:2;column-gap:48px;max-width:860px;margin:clamp(32px,4vw,56px) 0 24px auto;font-size:1.14rem;line-height:1.7}.dz6 .stp p::first-letter{font:400 4.3em/.78 var(--f-d);float:left;padding:.05em .1em 0 0;color:var(--ac)}
+.dz6 .klb .rv:last-child{max-width:860px;margin-left:auto}
+.dz6 .dup{padding:0;display:grid;grid-template-columns:1.35fr 1fr;min-height:min(92vh,800px)}.dz6 .dup figure{position:relative;min-height:380px}.dz6 .dup img{position:absolute;inset:0;object-position:50% 60%}
+.dz6 .bri{background:#c9141f;color:#fff;display:grid;align-items:center;padding:40px clamp(28px,5vw,80px)}.dz6 .bri .x-st{flex-direction:column;gap:clamp(30px,6vh,64px)}.dz6 .bri dd{font-size:clamp(5rem,12vw,11rem);letter-spacing:-.07em;line-height:.8;color:#fff}.dz6 .bri dt{color:#fff;margin-top:16px;font-size:1.1rem}
+.dz6 .skl{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:clamp(30px,5vw,80px)}.dz6 .skl .wrap{width:auto;max-width:none;margin:0;padding:0 0 0 max(24px,calc((100vw - 1152px)/2))}.dz6 .skl figure{height:min(86vh,740px)}.dz6 .skl img{object-position:58% 80%}
+.dz6 main h2{font-size:clamp(2.9rem,6.8vw,6.2rem);letter-spacing:-.05em}
+.dz6 .skl .x-p{margin:26px 0 30px}.dz6 .skl .x-st{margin-bottom:34px}
+.dz6 .x-slika img{transition:transform 1.8s var(--ez)}.dz6 .x-slika.uz:not(.vid) img{transform:scale(1.1)}
+.dz6 .ut{padding-block:0 clamp(60px,8vw,108px)}.dz6 .nov{border-top:1px solid var(--line)}
+.dz6 .nc-t{font-weight:500}.dz6 .nx-k>b{font-weight:500}
+.dz6 .sve{background:var(--card)}.dz6 .sve .x-p{margin-top:20px}
+.dz6 .ru{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(40px,5vw,72px) 24px;margin-top:clamp(40px,5vw,72px)}
+.dz6 .ru a{color:var(--ink);text-decoration:none;display:flex;flex-direction:column;align-items:flex-start}.dz6 .r0,.dz6 .r3{grid-column:span 7}.dz6 .r1,.dz6 .r2{grid-column:span 5}.dz6 .ru figure{width:100%;height:clamp(240px,30vw,400px)}
+.dz6 .ru b{font:400 clamp(1.8rem,3vw,2.6rem)/1.05 var(--f-d);letter-spacing:-.035em;margin-top:20px}.dz6 .ru span{color:var(--muted);margin:10px 0 14px;max-width:44ch;line-height:1.55}.dz6 .ru i{font-style:normal}
+@media(hover:hover){.dz6 .ru a:hover img{transform:scale(1.04)}}
+.dz6 .kr{text-align:center;padding-block:clamp(100px,13vw,190px)}.dz6 .kr h2{font-size:clamp(3.4rem,10vw,9.2rem)}.dz6 .kr .x-p{margin:26px auto 30px}
+@media(max-width:860px){.dz6 .hero6 h1{white-space:normal;font-size:clamp(4rem,20vw,9rem)}.dz6 .dn,.dz6 .dup,.dz6 .skl{grid-template-columns:1fr}.dz6 .skl .wrap{padding:0 24px}.dz6 .skl figure{height:86vw}.dz6 .stp{columns:1}.dz6 .ru{display:block}.dz6 .ru a{margin-bottom:44px}.dz6 .ru figure{height:62vw}.dz6 .bri{padding-block:56px}.dz6 .bri .x-st{flex-direction:row}.dz6 .bri dd{font-size:21vw}}
+html.dz6 :is(.ph,.page-hero,.st-hero,.ok-hero,.sn-hero){background-blend-mode:normal,luminosity,normal}

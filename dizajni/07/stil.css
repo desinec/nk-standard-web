@@ -1,0 +1,25 @@
+/* Dizajn 7: Staklo. Stalna fotografija u pozadini i tamne staklene ploče. Zamućenje samo na jačim ekranima. */
+html.dz7{--f-d:"Geologica",system-ui,sans-serif;--f-b:"Geologica",system-ui,sans-serif;--hw:500;--hls:-.045em;--hlh:1.02;color-scheme:dark;
+ --bg:#121519;--card:#1a1e24;--sf:#1e232a;--fld:#161a20;--ink:#f4f5f7;--muted:#b6bcc6;--line:#323842;--l2:#48505d;--ac:#ff8087;--ac2:#ff8087;--rad:26px;--rbtn:999px;--rf:14px;
+ --n-bg:#121519;--n-line:transparent;--n-act:#fff;--p-bg:#262c35;--tb-bg:#1a1e24;--tb-ov:linear-gradient(rgba(18,21,25,.45),#121519);--tb-inv:#121519;--f-bg:#0c0e11;--b-bg:#de2832;--hov:rgba(255,255,255,.1);--brand-deep:#262c35;--brand:#343b46;--h1:clamp(3rem,7.4vw,6.2rem)}
+.dz7 .topbar{display:none}.dz7 body{font-weight:300}
+.dz7.dz-poc .bar{position:fixed;inset:0 0 auto}.dz7.dz-poc.dz-vrh .bar:not(.open){background:transparent}
+.dz7 .poz7{position:fixed!important;inset:0;z-index:-1;background:#121519}.dz7 .poz7 img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:dzmek 1.4s ease both}.dz7 .poz7::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,21,25,.55),rgba(18,21,25,.3) 40%,rgba(18,21,25,.72))}
+.dz7 .sta,.dz7.dz-poc .nx,.dz7.dz-poc main .nc{background:rgba(22,26,32,.84)!important;border:1px solid rgba(255,255,255,.16);border-radius:var(--rad);padding:clamp(26px,3.4vw,48px)}
+.dz7.dz-poc main .nc{padding:0}
+@media(min-width:861px){@supports(backdrop-filter:blur(1px)){.dz7 .sta,.dz7.dz-poc .nx{background:rgba(22,26,32,.6)!important;-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2)}}}
+.dz7 .hero7{padding:0}.dz7 .hero7 .wrap{min-height:min(100vh,940px);display:flex;align-items:flex-end;padding-block:110px clamp(24px,5vh,56px)}
+.dz7 .gl7{width:min(100%,690px)}.dz7 .gl7>svg{width:62px;height:75px}.dz7 .hero7 h1{font-size:clamp(3.2rem,7.8vw,6.6rem);line-height:.92;letter-spacing:-.065em;margin-top:20px}
+.dz7 .trd{font-size:1.35rem;font-weight:400;margin-top:14px}.dz7 .uv{color:#d5d9df;margin:8px 0 26px;line-height:1.6;max-width:52ch}
+.dz7 .ut{padding-block:0 16px}.dz7 .ut:has(#h-match:empty)+.mz{padding-top:0}
+.dz7 .mz{padding-block:0 clamp(60px,8vw,108px)}.dz7 .mz .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.dz7 .a{grid-column:span 8;grid-row:span 2}.dz7 .b0,.dz7 .b1{grid-column:span 4;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px}.dz7 .sl{grid-column:span 6;border-radius:var(--rad);min-height:360px}.dz7 .sl img{object-position:40% 50%}.dz7 .c{grid-column:span 6}
+.dz7 .mz>.wrap>div>dd{margin:0;font:400 clamp(4rem,7.6vw,6.8rem)/.9 var(--f-d);letter-spacing:-.07em}.dz7 .mz>.wrap>div>dt{color:var(--muted);margin-top:10px}
+.dz7 main h2{font-size:clamp(2.3rem,5vw,4.3rem);letter-spacing:-.055em}.dz7 .mz .x-p{margin:20px 0 26px}.dz7 .c .x-st{margin-bottom:28px}
+.dz7 .pro{height:min(46vh,420px);padding:0}
+.dz7 .nov{background:var(--bg)}
+.dz7 .li{display:grid;grid-template-columns:1fr 1.25fr;gap:30px clamp(30px,5vw,80px)}.dz7 .li .x-p{margin-top:16px}
+.dz7 ul{list-style:none;margin:0;padding:0}.dz7 .li li a{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:center;padding:18px 0;color:var(--muted);text-decoration:none}.dz7 .li li+li a{border-top:1px solid rgba(255,255,255,.18)}.dz7 .li svg{width:32px;height:32px;color:var(--ac)}.dz7 .li b{display:block;color:var(--ink);font-size:1.35rem;font-weight:500;letter-spacing:-.03em;margin-bottom:4px;transition:transform .5s var(--ez)}
+@media(hover:hover){.dz7 .li a:hover b{transform:translateX(8px)}}
+.dz7 .x-sp{background:var(--bg)}.dz7 .kr{text-align:center;padding-block:clamp(110px,15vw,210px)}.dz7 .kr h2{font-size:clamp(3rem,8.4vw,7.4rem)}.dz7 .kr .x-p{color:#e3e6ea;margin:24px auto 30px}
+@media(max-width:860px){.dz7 .mz .wrap>*{grid-column:1/-1}.dz7 .mz .b0,.dz7 .mz .b1{grid-column:span 6;min-height:150px;padding:20px}.dz7 .li{grid-template-columns:1fr}.dz7 .sl{min-height:0;aspect-ratio:4/3}}
